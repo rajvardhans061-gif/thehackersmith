@@ -24,11 +24,11 @@ export default function About() {
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
           <div className="max-w-xl">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#137E88]">
-              About The Hacker Smith
+            <p className="mb-4 text-sm font-medium text-[#9A681E]">
+              Founder-led technology education
             </p>
-            <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-[#10243A] sm:text-5xl">
-              Skills should feel <span className="text-[#137E88]">within reach.</span>
+            <h2 className="text-3xl font-medium leading-[1.08] tracking-[-0.02em] text-[#10243A] sm:text-5xl">
+              Learn the craft with guidance, then put it into practice
             </h2>
             <p className="mt-5 text-[16px] leading-7 text-[#526477]">
               The Hacker Smith is a founder-led technology education venture.
@@ -41,7 +41,7 @@ export default function About() {
             </p>
             <a
               href="#programs"
-              className="mt-7 inline-flex rounded-full border border-[#137E88]/25 bg-white px-5 py-3 text-sm font-semibold text-[#137E88] transition hover:border-[#137E88] hover:bg-[#E8F8F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9D8] focus-visible:ring-offset-2"
+              className="mt-7 inline-flex rounded-lg border border-[#9A681E]/25 bg-white px-5 py-3 text-sm font-medium text-[#704814] transition-colors hover:border-[#9A681E] hover:bg-[#FFF8E9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] focus-visible:ring-offset-2"
             >
               Explore our learning areas
             </a>
@@ -51,10 +51,10 @@ export default function About() {
             {pillars.map(({ icon: Icon, title, text }) => (
               <article
                 key={title}
-                className="h-full rounded-2xl border border-[#DCE7ED] bg-white p-5 shadow-[0_10px_24px_rgba(26,64,83,0.05)]"
+                className="h-full rounded-xl border border-[#DAD4C9] bg-white p-5 shadow-[0_8px_20px_rgba(31,27,22,0.05)]"
               >
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#137E88]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF2D9] text-[#9A681E]">
+                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 </div>
                 <h3 className="text-[16px] font-semibold text-[#10243A]">
                   {title}

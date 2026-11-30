@@ -37,11 +37,11 @@ export default function LearningApproach() {
     <section className="section bg-[#F4F7FA]">
       <div className="shell">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#137E88]">
-            Learning Experience
+          <p className="text-sm font-medium text-[#9A681E]">
+            How the pilot works
           </p>
-          <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-4xl">
-            Learn with guidance. Build through practice.
+          <h2 className="mt-3 text-3xl font-medium leading-tight tracking-[-0.02em] text-[#10243A] sm:text-4xl">
+            Learn with guidance, then test your understanding in practice
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-7 text-[#526477]">
             The pilot learning experience combines live online instruction,
@@ -53,12 +53,12 @@ export default function LearningApproach() {
           {features.map(({ icon: Icon, title, description }) => (
             <article
               key={title}
-              className="h-full rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6"
+              className="h-full rounded-xl border border-[#DAD4C9] bg-white p-5 sm:p-6"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F4F7FA] text-[#137E88]">
-                <Icon className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF2D9] text-[#9A681E]">
+                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-[16px] font-semibold text-[#10243A]">
+              <h3 className="mt-5 text-[16px] font-medium text-[#10243A]">
                 {title}
               </h3>
               <p className="mt-2 text-sm leading-6 text-[#526477]">

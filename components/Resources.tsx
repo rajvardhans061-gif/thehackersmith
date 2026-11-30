@@ -28,11 +28,11 @@ export default function Resources() {
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#137E88]">
+            <p className="text-sm font-medium text-[#9A681E]">
               Resources
             </p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-4xl">
-              Learning resources are in development.
+            <h2 className="mt-3 text-3xl font-medium leading-tight tracking-[-0.02em] text-[#10243A] sm:text-4xl">
+              Resources we are building for independent practice
             </h2>
             <p className="mt-4 max-w-2xl text-[16px] leading-7 text-[#526477]">
               Articles, guided labs, and technology guides are planned. We will
@@ -42,7 +42,7 @@ export default function Resources() {
 
           <Link
             href="#contact"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-[#137E88] transition-colors hover:bg-white hover:text-[#10243A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137E88] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-[#704814] transition-colors hover:bg-white hover:text-[#10243A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] focus-visible:ring-offset-2"
           >
             Get in touch
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -53,16 +53,16 @@ export default function Resources() {
           {resources.map(({ icon: Icon, title, text }) => (
             <article
               key={title}
-              className="h-full rounded-xl border border-[#E2E8F0] bg-white p-6 sm:p-7"
+              className="h-full rounded-xl border border-[#DAD4C9] bg-white p-6 sm:p-7"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F4F7FA] text-[#137E88]">
-                <Icon className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF2D9] text-[#9A681E]">
+                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-[#10243A]">
+              <h3 className="mt-5 text-lg font-medium text-[#10243A]">
                 {title}
               </h3>
               <p className="mt-2 text-sm leading-6 text-[#526477]">{text}</p>
-              <div className="mt-6 h-px w-10 bg-[#36B7A8]" aria-hidden="true" />
+              <div className="mt-6 h-px w-10 bg-[#D59B3D]" aria-hidden="true" />
             </article>
           ))}
         </div>

@@ -3,14 +3,13 @@ import { CalendarCheck, Mail } from "lucide-react";
 
 export default function CTA() {
   return (
-    <section id="contact" className="section bg-[#081624]">
+    <section id="contact" className="section bg-[#0B0D14]">
       <div className="shell">
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(120deg,#102B3A,#0B1E31)] px-6 py-14 text-center shadow-[0_28px_80px_rgba(0,0,0,0.28)] sm:px-10 sm:py-20">
-          <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#85EFC7]/10 blur-3xl" />
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#161A22] px-6 py-14 text-center shadow-[0_16px_32px_rgba(0,0,0,0.18)] sm:px-10 sm:py-20">
           <div className="relative">
           <p className="eyebrow">A considered next step</p>
-          <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-[1.1] tracking-[-0.04em] text-[#F4F7FA] sm:text-5xl">
-            Ask about the first pilot cohort.
+          <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-[#F4F7FA] sm:text-5xl">
+            Ask whether the pilot fits where you are starting
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-7 text-[#A9BAC8]">
             Request details about Ethical Hacking Foundation, our first
@@ -20,13 +19,13 @@ export default function CTA() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="#programs"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#85EFC7] px-6 py-3 text-sm font-semibold text-[#06201a] transition hover:-translate-y-0.5 hover:bg-[#B1F7DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85EFC7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D2235]"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#D59B3D] px-6 py-3 text-sm font-medium text-[#17120b] transition-colors hover:bg-[#EDBC65] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D14]"
             >
               View Pilot Details
             </Link>
             <Link
               href="/enroll?intent=consultation"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-[#F4F7FA] transition hover:border-[#85EFC7] hover:text-[#85EFC7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85EFC7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D2235]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-medium text-[#F4F7FA] transition-colors hover:border-[#D59B3D] hover:text-[#D59B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D14]"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
               Request Pilot Details

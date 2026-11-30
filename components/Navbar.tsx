@@ -24,7 +24,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl">
 
         {/* Main Navigation */}
-        <nav className="relative flex min-h-[70px] items-center justify-between rounded-2xl border border-white/10 bg-[#091728]/80 px-4 shadow-[0_16px_42px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:px-6 lg:min-h-[76px] lg:px-7">
+        <nav className="relative flex min-h-[64px] items-center justify-between border-b border-white/10 bg-[#0B0D14]/95 px-2 sm:px-4 lg:min-h-[72px] lg:px-5">
 
           {/* Logo */}
           <Link
@@ -48,11 +48,11 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="group relative rounded-sm py-2 text-[15px] font-medium text-[#DCE6ED] transition-colors duration-200 hover:text-[#20C9D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9D8]"
+                className="group relative rounded-sm py-2 text-[15px] font-medium text-[#DCE6ED] transition-colors duration-200 hover:text-[#D59B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D]"
               >
                 {item.label}
 
-                <span className="absolute bottom-0 left-1/2 h-px w-0 -translate-x-1/2 bg-[#20C9D8] transition-all duration-200 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 h-px w-0 bg-[#D59B3D] transition-[width] duration-200 group-hover:w-full" />
               </Link>
             ))}
           </div>
@@ -63,7 +63,7 @@ export default function Navbar() {
             {/* Contact */}
             <Link
               href="/#contact"
-            className="rounded-full px-4 py-2.5 text-sm font-medium text-[#DCE6ED] transition-colors duration-200 hover:text-[#85EFC7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85EFC7]"
+            className="rounded-lg px-4 py-2.5 text-sm font-medium text-[#DCE6ED] transition-colors duration-200 hover:text-[#D59B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D]"
             >
               Contact
             </Link>
@@ -71,7 +71,7 @@ export default function Navbar() {
             {/* Primary CTA */}
             <Link
               href="/#programs"
-              className="inline-flex items-center rounded-full bg-[#85EFC7] px-5 py-2.5 text-sm font-bold text-[#06201a] transition duration-200 hover:-translate-y-0.5 hover:bg-[#B1F7DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85EFC7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D2235]"
+              className="inline-flex items-center rounded-lg bg-[#D59B3D] px-5 py-2.5 text-sm font-medium text-[#17120b] transition-colors duration-200 hover:bg-[#EDBC65] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D14]"
             >
               Request details
             </Link>
@@ -83,7 +83,7 @@ export default function Navbar() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-[#526477] bg-[#123047] text-[#DCE6ED] transition-colors duration-200 hover:border-[#20C9D8] hover:text-[#20C9D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9D8] lg:hidden"
+            className="relative z-10 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#161A22] text-[#DCE6ED] transition-colors duration-200 hover:border-[#D59B3D] hover:text-[#D59B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -95,7 +95,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {mobileOpen && (
-          <div className="relative mt-3 overflow-hidden rounded-2xl border border-[#233B4D] bg-[#0D2235] p-3 shadow-[0_20px_40px_rgba(0,0,0,0.3)] lg:hidden">
+          <div className="relative mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#161A22] p-3 shadow-[0_16px_32px_rgba(0,0,0,0.2)] lg:hidden">
             <div className="relative flex flex-col">
 
               {navItems.map((item) => (
@@ -103,7 +103,7 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={closeMobile}
-                  className="rounded-xl px-4 py-3.5 text-sm font-medium text-[#DCE6ED] transition-colors hover:bg-[#123047] hover:text-[#20C9D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9D8]"
+                  className="rounded-lg px-4 py-3 text-sm font-medium text-[#DCE6ED] transition-colors hover:bg-[#1C212B] hover:text-[#D59B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D]"
                 >
                   {item.label}
                 </Link>
@@ -112,7 +112,7 @@ export default function Navbar() {
               <Link
                 href="/#contact"
                 onClick={closeMobile}
-                className="rounded-xl px-4 py-3.5 text-sm font-medium text-[#DCE6ED] transition-colors hover:bg-[#123047] hover:text-[#20C9D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C9D8]"
+                className="rounded-lg px-4 py-3 text-sm font-medium text-[#DCE6ED] transition-colors hover:bg-[#1C212B] hover:text-[#D59B3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D]"
               >
                 Contact
               </Link>
@@ -122,7 +122,7 @@ export default function Navbar() {
               <Link
                 href="/#programs"
                 onClick={closeMobile}
-                className="inline-flex items-center justify-center rounded-full bg-[#85EFC7] px-5 py-3.5 text-sm font-bold text-[#06201a] transition-colors duration-200 hover:bg-[#B1F7DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85EFC7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D2235]"
+                className="inline-flex items-center justify-center rounded-lg bg-[#D59B3D] px-5 py-3 text-sm font-medium text-[#17120b] transition-colors duration-200 hover:bg-[#EDBC65] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D14]"
               >
                 Request details
               </Link>

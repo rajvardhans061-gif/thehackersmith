@@ -8,17 +8,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "#02080F",
-        surface: "#06131D",
-        panel: "#081D2A",
+        base: "#0B0D14",
+        surface: "#11141C",
+        panel: "#161A22",
         brand: {
-          DEFAULT: "#00E5FF",
-          bright: "#12EFFF",
+          DEFAULT: "#D59B3D",
+          bright: "#EDBC65",
         },
-        ink: "#F4F7F9",
-        mist: "#A7B5BD",
-        muted: "#6F818B",
-        success: "#00E676",
+        ink: "#EEF0F5",
+        mist: "#A3A9B8",
+        muted: "#7A8296",
+        success: "#4CC38A",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -28,8 +28,8 @@ const config: Config = {
         shell: "1180px",
       },
       boxShadow: {
-        glow: "0 0 24px rgba(0, 229, 255, 0.18)",
-        "glow-lg": "0 0 60px rgba(0, 229, 255, 0.14)",
+        glow: "0 8px 24px rgba(0, 0, 0, 0.14)",
+        "glow-lg": "0 16px 32px rgba(0, 0, 0, 0.18)",
       },
       keyframes: {
         "fade-up": {
