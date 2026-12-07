@@ -8,17 +8,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "#0B0D14",
-        surface: "#11141C",
-        panel: "#161A22",
+        base: "#050810",
+        surface: "#0A0F1C",
+        panel: "#0D1424",
+        raised: "#111A2E",
+        line: "rgba(148, 163, 184, 0.14)",
         brand: {
-          DEFAULT: "#D59B3D",
-          bright: "#EDBC65",
+          DEFAULT: "#2E6BFF",
+          bright: "#5B8CFF",
+          deep: "#1E4FD6",
         },
-        ink: "#EEF0F5",
-        mist: "#A3A9B8",
-        muted: "#7A8296",
-        success: "#4CC38A",
+        cyanx: {
+          DEFAULT: "#22D3EE",
+          soft: "#7DE4F7",
+        },
+        ink: "#F2F5FA",
+        mist: "#9AA7BD",
+        muted: "#66748F",
+        success: "#34D399",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -28,27 +35,23 @@ const config: Config = {
         shell: "1180px",
       },
       boxShadow: {
-        glow: "0 8px 24px rgba(0, 0, 0, 0.14)",
-        "glow-lg": "0 16px 32px rgba(0, 0, 0, 0.18)",
+        card: "0 16px 40px rgba(2, 6, 18, 0.5)",
+        "card-lg": "0 24px 64px rgba(2, 6, 18, 0.6)",
+        cta: "0 8px 24px rgba(46, 107, 255, 0.28)",
       },
       keyframes: {
         "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "0%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "pulse-dot": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.35" },
         },
         "float-slow": {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
+          "50%": { transform: "translateY(-8px)" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.7s ease-out both",
-        "pulse-dot": "pulse-dot 2s ease-in-out infinite",
-        "float-slow": "float-slow 7s ease-in-out infinite",
+        "fade-up": "fade-up 0.6s ease-out both",
+        "float-slow": "float-slow 8s ease-in-out infinite",
       },
     },
   },

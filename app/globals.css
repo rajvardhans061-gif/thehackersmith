@@ -3,20 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0b0d14;
-  --bg-secondary: #11141c;
-  --bg-panel: #161a22;
-  --bg-raised: #1c212b;
-  --brand-amber: #d59b3d;
-  --brand-amber-bright: #edbc65;
-  --text-primary: #eef0f5;
-  --text-secondary: #a3a9b8;
-  --text-muted: #7a8296;
+  --bg-primary: #050810;
+  --bg-surface: #0a0f1c;
+  --bg-panel: #0d1424;
+  --bg-raised: #111a2e;
+  --brand-blue: #2e6bff;
+  --brand-blue-bright: #5b8cff;
+  --accent-cyan: #22d3ee;
+  --text-primary: #f2f5fa;
+  --text-secondary: #9aa7bd;
+  --text-muted: #66748f;
 }
 
 html { scroll-behavior: smooth; }
 body { background: var(--bg-primary); color: var(--text-primary); overflow-x: hidden; }
-::selection { background: rgba(213, 155, 61, 0.35); color: var(--text-primary); }
+::selection { background: rgba(46, 107, 255, 0.4); color: var(--text-primary); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: #1a2540; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #24335a; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -24,32 +30,62 @@ body { background: var(--bg-primary); color: var(--text-primary); overflow-x: hi
 }
 
 @layer components {
-  .section { @apply relative py-20 md:py-28; }
+  .section { @apply relative py-20 md:py-24; }
   .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8; }
-  .section-label { @apply text-sm font-medium text-brand; }
-  .heading-xl { @apply text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl; }
-  .heading-lg { @apply text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-4xl; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-cyanx;
+  }
+  .section-label {
+    @apply text-sm font-semibold uppercase tracking-[0.16em] text-cyanx;
+  }
+  .heading-xl {
+    @apply text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl;
+  }
+  .heading-lg {
+    @apply text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl;
+  }
   .body-text { @apply text-base leading-relaxed text-mist md:text-lg; }
-  .btn-primary { @apply inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-medium text-[#15120d] transition-colors duration-150 hover:bg-brand-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-base active:scale-[0.98]; }
-  .btn-secondary { @apply inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-white/[0.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-base active:scale-[0.98]; }
-  .eyebrow { @apply text-sm font-medium text-brand; }
-  .surface-elevated { @apply rounded-2xl border border-white/10 bg-[#161a22] shadow-[0_16px_32px_rgba(0,0,0,0.18)]; }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand to-brand-deep px-6 py-3.5 text-sm font-semibold text-white shadow-cta transition-all duration-150 hover:from-brand-bright hover:to-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx focus-visible:ring-offset-2 focus-visible:ring-offset-base active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-brand-bright/50 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx focus-visible:ring-offset-2 focus-visible:ring-offset-base active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-panel shadow-card transition-colors duration-200;
+  }
+  .card-hover {
+    @apply hover:border-brand/50 hover:shadow-card-lg;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-mist;
+  }
+
+  .price-strike {
+    @apply text-base font-medium text-muted line-through decoration-red-400/70 decoration-2;
+  }
+  .price-intro {
+    @apply text-3xl font-bold tabular-nums text-white;
+  }
 }
 
-/* The previous theme used decorative grids, radial washes and cyan glows as chrome.
-   These selectors remove only those legacy treatments while preserving structure. */
 @layer utilities {
-  .page-grid, .grid-bg, .radial-glow, .text-gradient-cyan { background: none !important; }
-  .text-gradient-cyan { color: var(--text-primary) !important; }
-  [class*="bg-[radial-gradient"], [class*="bg-[linear-gradient"] { background-image: none !important; }
-  [class*="blur-3xl"] { display: none; }
-  [class*="shadow-glow"], [class*="shadow-[0_0_"] { box-shadow: none !important; }
-  [class*="transition-all"] { transition-property: color, background-color, border-color, opacity, transform !important; }
-  [class*="hover:-translate"] { transform: none !important; }
-  [class*="uppercase"] { letter-spacing: 0 !important; text-transform: none !important; }
-  [class*="rounded-full"] { border-radius: 0.5rem !important; }
-  [class*="text-cyan"], [class*="text-[#00e5ff]"], [class*="text-[#20C9D8]"], [class*="text-[#85EFC7]"], [class*="text-[#38edff]"] { color: var(--brand-amber) !important; }
-  [class*="bg-cyan-400"], [class*="bg-[#85EFC7]"], [class*="bg-[#00e5ff]"], [class*="bg-[#38edff]"] { background-color: var(--brand-amber) !important; }
-  [class*="border-cyan"], [class*="border-[#85EFC7]"] { border-color: rgba(213, 155, 61, 0.35) !important; }
-  [class*="bg-[#F5F8FA]"], [class*="bg-[#F4F7FA]"] { background-color: #f7f4ee !important; }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-bright via-cyanx to-cyanx bg-clip-text text-transparent;
+  }
+  .bg-hero-glow {
+    background:
+      radial-gradient(60% 45% at 20% 0%, rgba(46, 107, 255, 0.14) 0%, transparent 100%),
+      radial-gradient(45% 40% at 85% 10%, rgba(34, 211, 238, 0.08) 0%, transparent 100%);
+  }
+  .bg-grid-faint {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
 }
