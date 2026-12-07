@@ -1,15 +1,16 @@
 import {
   BrainCircuit,
+  Radar,
   ShieldCheck,
-  Swords,
   type LucideIcon,
 } from "lucide-react";
 
 export type ProgramDomain = "Cybersecurity" | "Ethical Hacking" | "Data Science & AI";
-export type ProgramPathway = "Foundation" | "Career Accelerator";
 
-export type ProgramModule = {
+export type ProgramMonth = {
+  month: string;
   title: string;
+  focus: string;
   topics: string[];
 };
 
@@ -28,395 +29,478 @@ export type Program = {
   slug: string;
   title: string;
   domain: ProgramDomain;
-  pathway: ProgramPathway;
-  duration: "8 Weeks" | "6 Months";
-  priceUsd: number;
-  availability: "Pilot enrollment" | "In development";
+  tagline: string;
   shortDescription: string;
   fullDescription: string;
+  duration: "6 Months";
+  regularPriceUsd: number;
+  introductoryPriceUsd: number;
+  savingsUsd: number;
+  availability: "Enrollment open";
+  skillHighlights: string[];
+  whoShouldEnroll: string[];
+  prerequisites: string[];
   learningOutcomes: string[];
-  modules: ProgramModule[];
-  practicalActivities: string[];
-  projects: string[];
+  months: ProgramMonth[];
+  tools: string[];
+  handsOnProjects: string[];
+  capstone: { title: string; description: string };
   deliveryFormat: ProgramDeliveryFormat;
-  careerSupport?: CareerSupportService[];
-  ctaLabel: string;
+  careerSupport: CareerSupportService[];
+  seoTitle: string;
+  seoDescription: string;
   icon: LucideIcon;
 };
 
 const careerSupport: CareerSupportService[] = [
   {
-    title: "Resume Assistance",
+    title: "Resume and Portfolio Guidance",
     description:
-      "Get practical feedback on presenting relevant skills, projects, and experience on your resume.",
+      "Get practical feedback on presenting your projects, skills, and learning journey in a resume and portfolio that recruiters can evaluate quickly.",
   },
   {
     title: "LinkedIn Profile Optimization",
     description:
-      "Get guidance on improving your profile so it clearly communicates your technical focus and work.",
+      "Learn how to communicate your technical focus and project work clearly so your profile supports your job search.",
   },
   {
-    title: "Technical Mock Interviews",
+    title: "Technical Interview Preparation",
     description:
-      "Practice explaining technical concepts and projects in a structured interview setting.",
+      "Practice explaining technical concepts and walking through your capstone project in a structured mock-interview setting.",
   },
   {
-    title: "Job-Search Guidance",
+    title: "Job-Search Strategy",
     description:
-      "Receive guidance on role research, applications, and a practical job-search strategy.",
+      "Receive guidance on researching roles, targeting applications, and running a practical, organized job search.",
   },
 ];
 
 const weekendZoomDelivery: ProgramDeliveryFormat = {
-  mode: "Live instructor-led online sessions via Zoom",
-  schedule: "Saturday and Sunday sessions",
+  mode: "Live instructor-led online sessions",
+  schedule: "Weekend sessions across six months",
   approach:
-    "Hands-on practical learning, guided assignments, instructor feedback, and assessment.",
+    "Hands-on practical learning, guided assignments, instructor feedback, and assessment throughout the program.",
 };
 
 export const programs: Program[] = [
   {
-    slug: "cybersecurity",
-    title: "Cybersecurity Foundation",
+    slug: "soc-analyst",
+    title: "SOC Analyst Career Accelerator",
     domain: "Cybersecurity",
-    pathway: "Foundation",
-    duration: "8 Weeks",
-    priceUsd: 399,
-    availability: "In development",
+    tagline: "Defend networks. Investigate threats. Start a security operations career.",
     shortDescription:
-      "Build essential cybersecurity knowledge through guided labs, foundational security skills, and a beginner project.",
+      "Develop practical cybersecurity operations skills and prepare for entry-level SOC Analyst opportunities through a structured six-month pathway.",
     fullDescription:
-      "A practical starting point for learners who want to understand networks, operating systems, security controls, and introductory security analysis. Build confidence through guided exercises, assignments, and a beginner project.",
-    learningOutcomes: [
-      "Explain core networking and cybersecurity concepts.",
-      "Use basic Windows and Linux tools in guided exercises.",
-      "Recognize common security controls and introductory ethical hacking concepts.",
-      "Perform basic log analysis and inspect network traffic in a lab.",
-      "Complete a beginner practical project and course assessment.",
-    ],
-    modules: [
-      {
-        title: "Networking Fundamentals",
-        topics: ["Network concepts", "Common protocols", "Network traffic basics"],
-      },
-      {
-        title: "Windows and Linux Basics",
-        topics: ["Operating system fundamentals", "Files and permissions", "Command-line basics"],
-      },
-      {
-        title: "Cybersecurity Fundamentals",
-        topics: ["Core security concepts", "Common threats", "Security controls"],
-      },
-      {
-        title: "Introduction to Ethical Hacking",
-        topics: ["Authorized testing principles", "Scope and safety", "Security testing overview"],
-      },
-      {
-        title: "Guided Security Analysis",
-        topics: ["Basic log analysis", "Network traffic inspection", "Finding and explaining observations"],
-      },
-    ],
-    practicalActivities: [
-      "Complete guided security labs in authorized environments.",
-      "Practice basic log analysis and network traffic inspection.",
-      "Complete guided assignments with instructor feedback and assessment.",
-    ],
-    projects: ["Beginner practical cybersecurity project"],
-    deliveryFormat: weekendZoomDelivery,
-    ctaLabel: "Enquire About This Program",
-    icon: ShieldCheck,
-  },
-  {
-    slug: "cybersecurity-career-accelerator",
-    title: "Cybersecurity Career Accelerator",
-    domain: "Cybersecurity",
-    pathway: "Career Accelerator",
+      "A career-focused, six-month program covering IT and networking foundations, security operations, SIEM tooling, log analysis, threat detection, and incident response. You will build a working SOC lab, investigate realistic security events, and finish with a capstone investigation project and interview preparation for entry-level SOC Analyst roles.",
     duration: "6 Months",
-    priceUsd: 999,
-    availability: "In development",
-    shortDescription:
-      "Develop practical cybersecurity, SOC, SIEM, investigation, and career-readiness skills through a structured six-month pathway.",
-    fullDescription:
-      "A broad, hands-on pathway covering core IT and security foundations, vulnerability assessment, SOC operations, SIEM tools, incident investigation, and practical projects. The program includes dedicated career support for learners preparing for entry-level cybersecurity roles.",
+    regularPriceUsd: 1499,
+    introductoryPriceUsd: 999,
+    savingsUsd: 500,
+    availability: "Enrollment open",
+    skillHighlights: [
+      "SIEM analysis with Splunk and Microsoft Sentinel",
+      "Log analysis, monitoring, and threat detection",
+      "Incident response and SOC investigation workflows",
+      "MITRE ATT&CK, EDR, and network traffic analysis",
+    ],
+    whoShouldEnroll: [
+      "Beginners who want to enter cybersecurity through defensive security",
+      "IT support and networking professionals moving into security operations",
+      "Career changers targeting entry-level SOC Analyst roles",
+      "Recent graduates who want hands-on, practical security skills",
+    ],
+    prerequisites: [
+      "Basic computer literacy and comfort working with operating systems",
+      "No prior cybersecurity experience required — networking fundamentals are taught in Month 1",
+      "A laptop that can run virtual machines or free cloud-based lab tools",
+    ],
     learningOutcomes: [
-      "Apply networking, Windows, Linux, and Active Directory fundamentals in practical exercises.",
-      "Perform guided vulnerability assessment with Nmap and Nessus.",
-      "Use SOC workflows and SIEM tools to investigate security events.",
-      "Work with Splunk SPL, Microsoft Sentinel, KQL, Windows Event Logs, and Sysmon in labs.",
-      "Use MITRE ATT&CK to organize observations and investigation context.",
-      "Build practical projects and a capstone while preparing for cybersecurity roles.",
+      "Apply networking, Windows, Linux, and Active Directory fundamentals in practical security exercises.",
+      "Use SIEM platforms including Splunk (SPL) and Microsoft Sentinel (KQL) to investigate security events.",
+      "Analyze Windows Event Logs and Sysmon telemetry to detect suspicious activity.",
+      "Use MITRE ATT&CK to structure threat detection and investigation context.",
+      "Perform guided incident response and digital forensics tasks in authorized labs.",
+      "Complete a capstone SOC investigation and prepare for SOC Analyst interviews.",
     ],
-    modules: [
+    months: [
       {
-        title: "IT and Security Foundations",
-        topics: ["Networking", "Windows and Linux", "Active Directory", "Security fundamentals"],
+        month: "Month 1",
+        title: "Foundations",
+        focus: "Build the IT and networking base every SOC analyst relies on.",
+        topics: [
+          "IT and Networking Fundamentals",
+          "TCP/IP, DNS, HTTP/HTTPS",
+          "Windows Fundamentals",
+          "Linux Fundamentals",
+        ],
       },
       {
-        title: "Vulnerability Assessment",
-        topics: ["Assessment methodology", "Nmap", "Nessus", "Communicating findings"],
+        month: "Month 2",
+        title: "Core Technical Skills",
+        focus: "Understand identity infrastructure and how a SOC actually operates.",
+        topics: [
+          "Active Directory Fundamentals",
+          "Security Operations Center Fundamentals",
+          "SIEM Concepts",
+          "Security monitoring workflows",
+        ],
       },
       {
-        title: "SOC Operations and SIEM",
-        topics: ["SOC workflows", "SIEM concepts", "Splunk", "SPL"],
+        month: "Month 3",
+        title: "Tools and Technologies",
+        focus: "Get hands-on with the SIEM and telemetry tools used in real SOCs.",
+        topics: [
+          "Splunk and SPL",
+          "Microsoft Sentinel and KQL",
+          "Sysmon",
+          "Log Analysis and Monitoring",
+        ],
       },
       {
-        title: "Microsoft Security Monitoring",
-        topics: ["Microsoft Sentinel", "KQL", "Windows Event Logs", "Sysmon"],
+        month: "Month 4",
+        title: "Advanced Practical Skills",
+        focus: "Detect, investigate, and respond to realistic threats.",
+        topics: [
+          "Threat Detection",
+          "Incident Response",
+          "Digital Forensics Fundamentals",
+          "MITRE ATT&CK Framework",
+          "Endpoint Detection and Response (EDR)",
+          "Wireshark",
+        ],
       },
       {
-        title: "Threat Investigation",
-        topics: ["MITRE ATT&CK", "Blue Team practices", "Ethical Hacking exposure", "Incident investigations"],
+        month: "Month 5",
+        title: "Real-World Projects",
+        focus: "Run security monitoring and investigations end to end.",
+        topics: [
+          "Security Monitoring Labs",
+          "Practical SOC Investigations",
+          "Real-world case studies",
+          "Detection documentation",
+        ],
       },
       {
-        title: "Applied Projects and Career Preparation",
-        topics: ["Home SOC lab", "Practical projects", "Capstone", "Career preparation"],
+        month: "Month 6",
+        title: "Capstone, Portfolio and Interview Preparation",
+        focus: "Prove your skills and prepare for the hiring process.",
+        topics: [
+          "Capstone SOC Project",
+          "Portfolio development",
+          "Resume and LinkedIn guidance",
+          "Interview Preparation",
+        ],
       },
     ],
-    practicalActivities: [
-      "Practice assessment and monitoring tasks in authorized lab environments.",
-      "Investigate events using SIEM searches, Windows logs, and Sysmon data.",
-      "Build a home SOC lab and complete guided assignments with instructor feedback.",
+    tools: [
+      "Splunk",
+      "Microsoft Sentinel",
+      "KQL",
+      "Sysmon",
+      "Wireshark",
+      "Windows Event Logs",
+      "VirtualBox / VMware",
+      "Linux and Windows VMs",
     ],
-    projects: ["Home SOC lab", "Practical cybersecurity projects", "Capstone project"],
+    handsOnProjects: [
+      "Build a home SOC lab with Windows and Linux virtual machines",
+      "Write SPL and KQL detection queries against realistic log data",
+      "Investigate simulated phishing, brute-force, and malware alert scenarios",
+      "Map investigation findings to MITRE ATT&CK techniques",
+    ],
+    capstone: {
+      title: "Capstone SOC Investigation",
+      description:
+        "Run a complete end-to-end investigation: detect suspicious activity across logs and endpoint telemetry, build a timeline, map findings to MITRE ATT&CK, and present your analysis and response recommendations in a professional investigation report.",
+    },
     deliveryFormat: weekendZoomDelivery,
     careerSupport,
-    ctaLabel: "Enquire About This Program",
+    seoTitle: "SOC Analyst Training & Course | 6-Month Career Accelerator | The Hacker Smith",
+    seoDescription:
+      "Six-month SOC Analyst training with hands-on SIEM labs in Splunk and Microsoft Sentinel, threat detection, incident response, a capstone investigation, and interview preparation. Introductory pricing $999.",
     icon: ShieldCheck,
   },
   {
     slug: "ethical-hacking",
-    title: "Ethical Hacking Foundation",
-    domain: "Ethical Hacking",
-    pathway: "Foundation",
-    duration: "8 Weeks",
-    priceUsd: 399,
-    availability: "Pilot enrollment",
-    shortDescription:
-      "Learn ethical hacking fundamentals through authorized labs, guided exercises, and a beginner penetration-testing project.",
-    fullDescription:
-      "An introductory pathway to authorized security testing. Learn networking and Linux fundamentals, reconnaissance, enumeration, web security, and a basic penetration-testing workflow through guided exercises and a beginner project.",
-    learningOutcomes: [
-      "Explain ethical hacking methodology and authorization boundaries.",
-      "Perform guided reconnaissance, Nmap scanning, and enumeration.",
-      "Recognize common web application security issues.",
-      "Follow a basic penetration-testing workflow in authorized labs.",
-      "Complete a beginner project, assignments, and course assessment.",
-    ],
-    modules: [
-      {
-        title: "Networking and Linux Fundamentals",
-        topics: ["Networking basics", "Linux command line", "Services and ports"],
-      },
-      {
-        title: "Ethical Hacking Methodology",
-        topics: ["Authorization and scope", "Testing methodology", "Responsible handling of findings"],
-      },
-      {
-        title: "Reconnaissance and Enumeration",
-        topics: ["Reconnaissance", "Nmap", "Service enumeration"],
-      },
-      {
-        title: "Web Application Security",
-        topics: ["Web fundamentals", "Common web vulnerabilities", "Basic security testing"],
-      },
-      {
-        title: "Guided Penetration Testing",
-        topics: ["Authorized security labs", "Basic testing workflow", "Findings and assessment"],
-      },
-    ],
-    practicalActivities: [
-      "Perform reconnaissance and enumeration in authorized training environments.",
-      "Practice basic web security testing through guided labs.",
-      "Complete assignments and an instructor-reviewed course assessment.",
-    ],
-    projects: ["Beginner authorized security-testing project"],
-    deliveryFormat: weekendZoomDelivery,
-    ctaLabel: "Enquire About This Program",
-    icon: Swords,
-  },
-  {
-    slug: "ethical-hacking-career-accelerator",
     title: "Ethical Hacking Career Accelerator",
     domain: "Ethical Hacking",
-    pathway: "Career Accelerator",
-    duration: "6 Months",
-    priceUsd: 999,
-    availability: "In development",
+    tagline: "Think like an attacker. Test like a professional. Report like an expert.",
     shortDescription:
-      "Build authorized VAPT and penetration-testing skills with advanced labs, reporting practice, projects, and career preparation.",
+      "Build practical offensive security and penetration testing skills through structured learning and hands-on security labs.",
     fullDescription:
-      "A practical six-month pathway covering reconnaissance, vulnerability assessment, web application penetration testing, exploitation fundamentals, and clear vulnerability reporting. Exercises are designed for authorized labs, with projects and career preparation for VAPT and penetration-testing roles.",
+      "A structured six-month pathway into authorized offensive security. You will progress from networking and Linux foundations through reconnaissance, vulnerability assessment, web application security, and exploitation fundamentals — practicing every technique in authorized lab environments and finishing with a full capstone penetration test and professional reporting.",
+    duration: "6 Months",
+    regularPriceUsd: 1499,
+    introductoryPriceUsd: 999,
+    savingsUsd: 500,
+    availability: "Enrollment open",
+    skillHighlights: [
+      "Reconnaissance, OSINT, and Nmap vulnerability assessment",
+      "Web application security testing with Burp Suite",
+      "Exploitation and privilege escalation fundamentals",
+      "Professional findings reporting and documentation",
+    ],
+    whoShouldEnroll: [
+      "Beginners who want a structured path into offensive security",
+      "IT and networking professionals moving into penetration testing",
+      "Career changers targeting VAPT and security testing roles",
+      "Learners who prefer hands-on labs over theory-only courses",
+    ],
+    prerequisites: [
+      "Basic computer literacy and willingness to work in the command line",
+      "No prior security experience required — networking and Linux fundamentals are taught in Month 1",
+      "A laptop capable of running Kali Linux in a virtual machine",
+    ],
     learningOutcomes: [
-      "Conduct structured reconnaissance, enumeration, and vulnerability assessment in authorized labs.",
-      "Assess web applications using OWASP guidance and Burp Suite.",
-      "Test authentication, access controls, and common web vulnerability classes safely in labs.",
-      "Understand Metasploit, exploitation, privilege escalation, and post-exploitation concepts in authorized environments.",
-      "Document findings and communicate remediation guidance.",
-      "Complete practical projects and a capstone while preparing for VAPT roles.",
+      "Conduct structured information gathering, OSINT, and reconnaissance in authorized environments.",
+      "Perform network and vulnerability assessment with Nmap and complementary tooling.",
+      "Assess web applications against the OWASP Top 10 using Burp Suite.",
+      "Understand SQL Injection, Cross-Site Scripting, and authentication/authorization testing in labs.",
+      "Use Metasploit and explain exploitation, privilege escalation, and Active Directory security fundamentals.",
+      "Document findings and write professional penetration testing reports.",
     ],
-    modules: [
+    months: [
       {
-        title: "Advanced Networking and Linux",
-        topics: ["Advanced networking", "Linux administration", "Services and enumeration"],
+        month: "Month 1",
+        title: "Foundations",
+        focus: "Master the networking, Linux, and Windows base for offensive security.",
+        topics: [
+          "Networking Fundamentals",
+          "Linux and Kali Linux",
+          "Windows Security Fundamentals",
+          "Lab setup and authorization principles",
+        ],
       },
       {
-        title: "Reconnaissance and Vulnerability Assessment",
-        topics: ["Reconnaissance", "Enumeration", "Vulnerability assessment", "Prioritization"],
+        month: "Month 2",
+        title: "Core Technical Skills",
+        focus: "Learn to gather information and assess targets methodically.",
+        topics: [
+          "Information Gathering",
+          "OSINT",
+          "Reconnaissance",
+          "Nmap",
+          "Vulnerability Assessment",
+        ],
       },
       {
-        title: "Web Application Penetration Testing",
-        topics: ["OWASP Top 10", "Burp Suite", "Authentication testing", "Access-control testing"],
+        month: "Month 3",
+        title: "Tools and Technologies",
+        focus: "Test web applications like a professional tester.",
+        topics: [
+          "Web Application Security",
+          "OWASP Top 10",
+          "Burp Suite",
+          "SQL Injection",
+          "Cross-Site Scripting (XSS)",
+          "Authentication and Authorization Testing",
+        ],
       },
       {
-        title: "Web Vulnerabilities and Exploitation",
-        topics: ["SQL Injection", "XSS", "Other web vulnerabilities", "Metasploit fundamentals"],
+        month: "Month 4",
+        title: "Advanced Practical Skills",
+        focus: "Understand exploitation and post-exploitation in authorized labs.",
+        topics: [
+          "Metasploit",
+          "Exploitation Fundamentals",
+          "Privilege Escalation",
+          "Active Directory Security Fundamentals",
+          "Web Application Penetration Testing",
+        ],
       },
       {
-        title: "Authorized Exploitation and Reporting",
-        topics: ["Privilege escalation", "Post-exploitation in authorized labs", "Vulnerability reporting", "Remediation"],
+        month: "Month 5",
+        title: "Real-World Projects",
+        focus: "Run full test cycles and document them professionally.",
+        topics: [
+          "Practical Security Labs",
+          "Reporting and Documentation",
+          "Remediation guidance",
+          "Real-world case studies",
+        ],
       },
       {
-        title: "Projects and Career Preparation",
-        topics: ["Practical projects", "Capstone", "VAPT role preparation"],
+        month: "Month 6",
+        title: "Capstone, Portfolio and Interview Preparation",
+        focus: "Prove your skills with a full authorized penetration test.",
+        topics: [
+          "Capstone Penetration Testing Project",
+          "Portfolio development",
+          "Resume and LinkedIn guidance",
+          "Interview Preparation",
+        ],
       },
     ],
-    practicalActivities: [
-      "Test intentionally vulnerable applications and systems in authorized labs.",
-      "Practice web application testing, exploitation fundamentals, and remediation reporting.",
-      "Complete guided assignments with instructor feedback and assessment.",
+    tools: [
+      "Kali Linux",
+      "Nmap",
+      "Burp Suite",
+      "Metasploit",
+      "OWASP ZAP",
+      "Wireshark",
+      "VirtualBox / VMware",
+      "Authorized vulnerable lab platforms",
     ],
-    projects: ["Practical penetration-testing projects", "Capstone project"],
+    handsOnProjects: [
+      "Build a personal penetration testing lab with Kali Linux and vulnerable targets",
+      "Complete guided recon and enumeration exercises on authorized lab systems",
+      "Test intentionally vulnerable web applications against the OWASP Top 10",
+      "Escalate privileges on lab machines and document each step",
+    ],
+    capstone: {
+      title: "Capstone Penetration Testing Project",
+      description:
+        "Perform a complete authorized penetration test against a lab environment: scope the engagement, run reconnaissance and vulnerability assessment, exploit findings safely, escalate privileges, and deliver a professional penetration testing report with remediation recommendations.",
+    },
     deliveryFormat: weekendZoomDelivery,
     careerSupport,
-    ctaLabel: "Enquire About This Program",
-    icon: Swords,
+    seoTitle: "Ethical Hacking Course & Penetration Testing Training | 6 Months | The Hacker Smith",
+    seoDescription:
+      "Six-month ethical hacking course covering OSINT, Nmap, Burp Suite, OWASP Top 10, Metasploit, and privilege escalation in authorized labs — with a capstone penetration test and interview preparation. Introductory pricing $999.",
+    icon: Radar,
   },
   {
     slug: "data-science-ai",
-    title: "Data Science & AI Foundation",
-    domain: "Data Science & AI",
-    pathway: "Foundation",
-    duration: "8 Weeks",
-    priceUsd: 399,
-    availability: "In development",
-    shortDescription:
-      "Start with Python, data preparation, visualization, statistics, and introductory machine learning through a beginner project.",
-    fullDescription:
-      "A beginner-friendly introduction to data science and AI. Build Python and data-handling skills, explore datasets, learn introductory statistics and machine learning, and apply the concepts in a practical project.",
-    learningOutcomes: [
-      "Describe introductory data science and AI concepts.",
-      "Use Python fundamentals, data types, and data structures.",
-      "Work with NumPy and Pandas for basic data tasks.",
-      "Clean, explore, and visualize data and describe introductory statistical ideas.",
-      "Explain basic machine-learning concepts and complete a beginner project.",
-    ],
-    modules: [
-      {
-        title: "Introduction and Python Fundamentals",
-        topics: ["Data Science and AI overview", "Python fundamentals", "Data types", "Data structures"],
-      },
-      {
-        title: "Working with Data",
-        topics: ["NumPy fundamentals", "Pandas fundamentals", "Data cleaning", "Preprocessing"],
-      },
-      {
-        title: "Exploratory Analysis and Visualization",
-        topics: ["Exploratory Data Analysis", "Data visualization", "Interpreting patterns"],
-      },
-      {
-        title: "Statistics and Machine Learning Introduction",
-        topics: ["Introductory statistics", "Machine Learning concepts", "Modeling overview"],
-      },
-      {
-        title: "Practical Project and Assessment",
-        topics: ["Guided project", "Assignments", "Completion assessment"],
-      },
-    ],
-    practicalActivities: [
-      "Practice Python and data analysis with guided exercises.",
-      "Clean and explore datasets, then communicate findings with visualizations.",
-      "Complete assignments with instructor feedback and a completion assessment.",
-    ],
-    projects: ["Beginner data science practical project"],
-    deliveryFormat: weekendZoomDelivery,
-    ctaLabel: "Enquire About This Program",
-    icon: BrainCircuit,
-  },
-  {
-    slug: "data-science-ai-career-accelerator",
     title: "Data Science & AI Career Accelerator",
     domain: "Data Science & AI",
-    pathway: "Career Accelerator",
-    duration: "6 Months",
-    priceUsd: 999,
-    availability: "In development",
+    tagline: "Turn raw data into insight. Turn insight into a career.",
     shortDescription:
-      "Build applied data science and AI skills with Python, SQL, machine learning, portfolio projects, and dedicated career support.",
+      "Develop practical data analysis, programming, machine learning, and applied AI skills through a structured six-month pathway.",
     fullDescription:
-      "A structured six-month pathway covering data preparation, analysis, visualization, machine learning, and introductory deep learning and generative AI applications. Build portfolio projects and prepare for entry-level Data Science and AI roles with dedicated career support.",
+      "A career-focused, six-month program covering Python programming, data wrangling, SQL, statistics, visualization, machine learning, and applied generative AI. You will clean and explore real datasets, build and evaluate models, work with Power BI, and finish with a portfolio-ready capstone project and interview preparation for entry-level data roles.",
+    duration: "6 Months",
+    regularPriceUsd: 1499,
+    introductoryPriceUsd: 999,
+    savingsUsd: 500,
+    availability: "Enrollment open",
+    skillHighlights: [
+      "Python, NumPy, Pandas, and SQL for real data work",
+      "Statistics, visualization, and exploratory data analysis",
+      "Machine learning with scikit-learn, from training to evaluation",
+      "Generative AI tools and applied AI workflows",
+    ],
+    whoShouldEnroll: [
+      "Beginners who want to start a data science or AI career",
+      "Analysts and professionals formalizing their data skills",
+      "Career changers targeting entry-level data roles",
+      "Recent graduates who want a practical, project-based portfolio",
+    ],
+    prerequisites: [
+      "Basic computer literacy; no prior programming required — Python is taught from scratch in Month 1",
+      "Comfort with spreadsheets is helpful but not required",
+      "A laptop that can run Python, Jupyter, and Power BI Desktop (free tools)",
+    ],
     learningOutcomes: [
-      "Use advanced Python, NumPy, Pandas, SQL, and database fundamentals for data work.",
-      "Apply statistics, probability, data cleaning, and feature engineering techniques.",
-      "Conduct exploratory analysis and communicate findings using visualization tools.",
-      "Train, evaluate, and optimize machine-learning models.",
-      "Describe introductory deep-learning concepts and apply generative AI tools to practical tasks.",
-      "Build portfolio projects and a capstone while preparing for entry-level roles.",
+      "Write Python programs using proper data structures and clean coding habits.",
+      "Load, clean, and explore datasets with NumPy, Pandas, and SQL.",
+      "Analyze distributions and relationships using statistics, probability, Matplotlib, and Seaborn.",
+      "Build interactive dashboards and reports in Power BI.",
+      "Train, evaluate, and improve supervised and unsupervised machine learning models with scikit-learn.",
+      "Apply generative AI tools responsibly and complete a portfolio capstone project.",
     ],
-    modules: [
+    months: [
       {
-        title: "Programming and Data Foundations",
-        topics: ["Advanced Python", "NumPy", "Pandas", "SQL", "Database fundamentals"],
+        month: "Month 1",
+        title: "Foundations",
+        focus: "Learn to program in Python from the ground up.",
+        topics: [
+          "Python Programming",
+          "Programming Fundamentals",
+          "Data Structures",
+          "Development environment setup",
+        ],
       },
       {
-        title: "Statistics and Data Preparation",
-        topics: ["Statistics", "Probability", "Data cleaning", "Feature engineering"],
+        month: "Month 2",
+        title: "Core Technical Skills",
+        focus: "Work confidently with real datasets and databases.",
+        topics: [
+          "NumPy",
+          "Pandas",
+          "Data Cleaning",
+          "Exploratory Data Analysis",
+          "SQL and Database Fundamentals",
+        ],
       },
       {
-        title: "Exploratory Analysis and Visualization",
-        topics: ["Exploratory Data Analysis", "Data visualization tools", "Communicating insights"],
+        month: "Month 3",
+        title: "Tools and Technologies",
+        focus: "Visualize findings and ground them in statistics.",
+        topics: [
+          "Data Visualization",
+          "Matplotlib and Seaborn",
+          "Statistics and Probability",
+          "Power BI",
+        ],
       },
       {
-        title: "Machine Learning",
-        topics: ["Machine-learning algorithms", "Model evaluation", "Model optimization"],
+        month: "Month 4",
+        title: "Advanced Practical Skills",
+        focus: "Build, evaluate, and improve machine learning models.",
+        topics: [
+          "Machine Learning Fundamentals",
+          "Supervised Learning",
+          "Unsupervised Learning",
+          "Model Evaluation",
+          "Feature Engineering",
+          "Scikit-learn",
+        ],
       },
       {
-        title: "Deep Learning and Generative AI",
-        topics: ["Deep-learning introduction", "Generative AI", "Practical AI applications"],
+        month: "Month 5",
+        title: "Real-World Projects",
+        focus: "Apply everything to practical, portfolio-grade work.",
+        topics: [
+          "Generative AI Fundamentals",
+          "AI Tools and Applications",
+          "Practical Data Science Projects",
+          "Real-world case studies",
+        ],
       },
       {
-        title: "Portfolio and Career Preparation",
-        topics: ["Portfolio projects", "Capstone", "Entry-level role preparation"],
+        month: "Month 6",
+        title: "Capstone, Portfolio and Interview Preparation",
+        focus: "Ship a capstone project and prepare for the hiring process.",
+        topics: [
+          "Capstone Project",
+          "Portfolio Development",
+          "Resume and LinkedIn guidance",
+          "Interview Preparation",
+        ],
       },
     ],
-    practicalActivities: [
-      "Work through guided Python, SQL, analysis, and modeling exercises.",
-      "Evaluate and improve models using structured practice datasets.",
-      "Apply generative AI tools to practical tasks and document appropriate use.",
+    tools: [
+      "Python",
+      "Jupyter Notebook",
+      "NumPy and Pandas",
+      "Matplotlib and Seaborn",
+      "scikit-learn",
+      "SQL",
+      "Power BI",
+      "Generative AI tools",
     ],
-    projects: ["Portfolio data science projects", "Capstone project"],
+    handsOnProjects: [
+      "Clean and analyze messy real-world datasets end to end",
+      "Design SQL queries and build a Power BI dashboard",
+      "Train and evaluate classification and regression models with scikit-learn",
+      "Apply generative AI tools to a documented practical workflow",
+    ],
+    capstone: {
+      title: "Capstone Data Science Project",
+      description:
+        "Take a real dataset from raw files to insight: clean and explore the data, engineer features, build and evaluate machine learning models, visualize results, and present the full analysis in a portfolio project you can defend in interviews.",
+    },
     deliveryFormat: weekendZoomDelivery,
     careerSupport,
-    ctaLabel: "Enquire About This Program",
+    seoTitle: "Data Science Course & AI Training Program | 6 Months | The Hacker Smith",
+    seoDescription:
+      "Six-month data science and AI training covering Python, Pandas, SQL, statistics, machine learning with scikit-learn, Power BI, and generative AI — with a capstone portfolio project and interview preparation. Introductory pricing $999.",
     icon: BrainCircuit,
   },
 ];
 
-export const featuredPrograms = programs.filter(
-  (program) => program.availability === "Pilot enrollment"
-);
-
-export const pilotProgram = programs.find(
-  (program) => program.availability === "Pilot enrollment"
-);
+export const flagshipPrograms = programs;
 
 export function getProgramBySlug(slug: string) {
   return programs.find((program) => program.slug === slug);
-}
-
-export function getProgramSlugFromSearch(search: string) {
-  const requestedSlug = new URLSearchParams(search).get("program");
-
-  return requestedSlug && getProgramBySlug(requestedSlug)
-    ? requestedSlug
-    : programs[0].slug;
 }
