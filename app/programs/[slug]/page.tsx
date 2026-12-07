@@ -41,11 +41,6 @@ export async function generateMetadata({ params }: ProgramPageProps): Promise<Me
     title: program.seoTitle,
     description: program.seoDescription,
     alternates: { canonical: `/programs/${program.slug}` },
-    openGraph: {
-      title: program.seoTitle,
-      description: program.seoDescription,
-      type: "website",
-    },
   };
 }
 

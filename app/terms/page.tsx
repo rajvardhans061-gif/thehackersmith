@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description: "Terms and conditions for The Hacker Smith programs and website.",
+  alternates: { canonical: "/terms" },
   robots: { index: true, follow: true },
 };
 

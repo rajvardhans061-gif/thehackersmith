@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Refund Policy",
   description: "Refund policy information for The Hacker Smith programs.",
+  alternates: { canonical: "/refund-policy" },
   robots: { index: true, follow: true },
 };
 

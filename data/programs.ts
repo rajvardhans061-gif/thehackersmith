@@ -215,7 +215,7 @@ export const programs: Program[] = [
     },
     deliveryFormat: weekendZoomDelivery,
     careerSupport,
-    seoTitle: "SOC Analyst Training & Course | 6-Month Career Accelerator | The Hacker Smith",
+    seoTitle: "SOC Analyst Training & Course | 6-Month Career Accelerator",
     seoDescription:
       "Six-month SOC Analyst training with hands-on SIEM labs in Splunk and Microsoft Sentinel, threat detection, incident response, a capstone investigation, and interview preparation. Introductory pricing $999.",
     icon: ShieldCheck,
@@ -354,7 +354,7 @@ export const programs: Program[] = [
     },
     deliveryFormat: weekendZoomDelivery,
     careerSupport,
-    seoTitle: "Ethical Hacking Course & Penetration Testing Training | 6 Months | The Hacker Smith",
+    seoTitle: "Ethical Hacking Course & Penetration Testing Training | 6 Months",
     seoDescription:
       "Six-month ethical hacking course covering OSINT, Nmap, Burp Suite, OWASP Top 10, Metasploit, and privilege escalation in authorized labs — with a capstone penetration test and interview preparation. Introductory pricing $999.",
     icon: Radar,
@@ -492,7 +492,7 @@ export const programs: Program[] = [
     },
     deliveryFormat: weekendZoomDelivery,
     careerSupport,
-    seoTitle: "Data Science Course & AI Training Program | 6 Months | The Hacker Smith",
+    seoTitle: "Data Science Course & AI Training Program | 6 Months",
     seoDescription:
       "Six-month data science and AI training covering Python, Pandas, SQL, statistics, machine learning with scikit-learn, Power BI, and generative AI — with a capstone portfolio project and interview preparation. Introductory pricing $999.",
     icon: BrainCircuit,
