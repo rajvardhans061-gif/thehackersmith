@@ -1,26 +1,25 @@
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Programs from "@/components/ProgramsSection";
-import Workshops from "@/components/Workshops";
-import LearningApproach from "@/components/LearningApproach";
-import Resources from "@/components/Resources";
-import CTA from "@/components/CTA";
+import TrustBar from "@/components/TrustBar";
+import ProgramsSection from "@/components/ProgramsSection";
+import WhySection from "@/components/WhySection";
+import LearningJourney from "@/components/LearningJourney";
+import Founder from "@/components/Founder";
+import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
-
+import FinalCTA from "@/components/FinalCTA";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-base">
-      <main>
-        <Hero />
-        <About />
-        <Programs />
-        <LearningApproach />
-        <Workshops />
-        <Resources />
-        <FAQ />
-        <CTA />
-      </main>
-    </div>
+    <main>
+      <Hero />
+      <TrustBar />
+      <ProgramsSection />
+      <WhySection />
+      <LearningJourney />
+      <Founder />
+      <Testimonials />
+      <FAQ />
+      <FinalCTA />
+    </main>
   );
 }
