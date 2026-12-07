@@ -1,59 +1,95 @@
 import Link from "next/link";
-const questions = [
+
+import { siteConfig } from "@/data/site-config";
+
+const faqs = [
   {
-    question: "Which program is currently open for inquiries?",
-    answer: "Ethical Hacking Foundation is the first small-group pilot. Other listed pathways are planned and are not open for enrollment.",
+    question: "Who can enroll?",
+    answer:
+      "Anyone motivated to build a technology career: students, recent graduates, working professionals upgrading their skills, and career changers. Each program page lists who the program fits best.",
   },
   {
-    question: "What does the pilot include?",
+    question: "Do I need previous IT experience?",
     answer:
-      "The 8-week pilot introduces ethical hacking fundamentals through live online instruction, authorized practice, guided assignments, and a beginner project. The detailed schedule and learner terms are shared before enrollment.",
+      "No. Every program starts with foundations in Month 1. Basic computer literacy is enough — the fundamentals of networking, programming, or operating systems are taught as part of the program.",
   },
   {
-    question: "Does an inquiry enroll me or take payment?",
+    question: "How long are the programs?",
     answer:
-      "No. An inquiry only tells us you are interested. It does not process payment, reserve a seat, or create an enrollment agreement.",
+      "Each flagship program runs for six months, with live weekend sessions plus structured labs, assignments, and projects between sessions.",
   },
   {
-    question: "Do I need prior experience?",
+    question: "What is included in the $999 price?",
     answer:
-      "Ethical Hacking Foundation is designed as an introductory pathway. Review its program page for topics and learning outcomes, or send an inquiry if you are unsure whether it fits your experience.",
+      "Six months of structured, instructor-led learning; hands-on labs and learning resources; guided projects and real-world case studies; a capstone project with portfolio development; and resume, LinkedIn, and interview preparation. Regular pricing is $1,499 — $999 is the current introductory price.",
   },
   {
-    question: "Does THS provide job placement?",
+    question: "Are practical labs included?",
     answer:
-      "No. THS does not promise job placement, employer access, or employment outcomes. Any career guidance is described separately and does not guarantee a job.",
+      "Yes. Labs are a core part of every program: SOC monitoring labs with Splunk and Microsoft Sentinel, authorized security testing labs with Kali Linux and Burp Suite, and data labs with Python, SQL, and Power BI.",
   },
   {
-    question: "Can I request a free consultation?",
+    question: "Will I work on real-world projects?",
     answer:
-      "Yes. Use the pilot-details button and submit the inquiry form. You can add your questions and request a free consultation.",
+      "Yes. Each program includes guided projects and real-world case studies in Month 5, and finishes with a capstone project you can present in your portfolio and defend in interviews.",
+  },
+  {
+    question: "Is the program suitable for career changers?",
+    answer:
+      "Yes. The structured month-by-month path exists precisely for people moving into technology from another field. Career preparation in the final month focuses on positioning your new skills for entry-level roles.",
+  },
+  {
+    question: "What happens after completing the program?",
+    answer:
+      "You finish with a capstone project, a portfolio, and interview preparation. You keep your project work and lab experience, and you can stay connected for guidance on your next steps.",
+  },
+  {
+    question: "How can I book a consultation?",
+    answer:
+      "Use the \u201cBook a Free Consultation\u201d button anywhere on this site. It opens a short form — tell us your background and goals, and we will get back to you with guidance on choosing the right program.",
+  },
+  {
+    question: "What is the refund policy?",
+    answer:
+      `Our refund terms are being finalized and will be published before payment is collected. Until then, please contact us at ${siteConfig.contactEmail} with any questions — we will confirm the current terms in writing before you enroll.`,
   },
 ];
 
 export default function FAQ() {
   return (
-    <section id="faq" className="section bg-base">
+    <section id="faq" className="section border-t border-line bg-surface">
       <div className="shell mx-auto max-w-4xl">
         <div className="text-center">
-          <p className="section-label">Frequently asked questions</p>
-          <h2 className="heading-lg mt-3">Clear answers before you enquire</h2>
+          <p className="section-label">Frequently Asked Questions</p>
+          <h2 className="heading-lg mt-4">Everything you need to know before enrolling</h2>
         </div>
-        <div className="mt-8 divide-y divide-white/10 rounded-2xl border border-white/10 bg-panel px-5 sm:px-7">
-          {questions.map(({ question, answer }) => (
+
+        <div className="mt-10 divide-y divide-line rounded-2xl border border-line bg-panel px-5 sm:px-7">
+          {faqs.map(({ question, answer }) => (
             <details key={question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium text-white marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D59B3D] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[15px] font-medium text-ink marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanx [&::-webkit-details-marker]:hidden">
                 <span>{question}</span>
-                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 text-lg font-normal leading-none text-[#D59B3D] transition-transform duration-150 group-open:rotate-45">
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line text-lg leading-none text-cyanx transition-transform duration-150 group-open:rotate-45"
+                >
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{answer}</p>
+              <p className="mt-3 text-sm leading-7 text-mist">{answer}</p>
             </details>
           ))}
         </div>
-        <p className="mt-4 text-center text-sm text-slate-400">
-          Need more detail? <Link href="/enroll" className="text-cyan-300 underline underline-offset-4">Send a program enquiry</Link>.
+
+        <p className="mt-6 text-center text-sm text-mist">
+          Still deciding?{" "}
+          <Link
+            href="/enroll?intent=consultation"
+            className="font-medium text-cyanx underline underline-offset-4 hover:text-cyanx-soft"
+          >
+            Book a free consultation
+          </Link>{" "}
+          and we will help you choose.
         </p>
       </div>
     </section>
