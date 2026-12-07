@@ -28,6 +28,9 @@ interface EnrollmentEmailData {
   email: string;
   contactNumber: string;
   experienceLevel: string;
+  programTitle?: string;
+  intent?: "enrollment" | "consultation";
+  goal?: string;
 }
 
 export async function sendEnrollmentEmails(
@@ -50,26 +53,37 @@ export async function sendEnrollmentEmails(
   const email = escapeHtml(data.email);
   const phone = escapeHtml(data.contactNumber);
   const experience = escapeHtml(data.experienceLevel);
+  const program = escapeHtml(data.programTitle ?? "Not specified");
+  const goal = data.goal ? escapeHtml(data.goal) : "";
+  const requestType =
+    data.intent === "consultation" ? "Free Consultation Request" : "Enrollment Inquiry";
 
   const applicantEmail = transporter.sendMail({
     from,
     to: data.email,
     replyTo: process.env.SMTP_FROM,
-    subject: "We received your inquiry | The Hacker Smith",
+    subject:
+      data.intent === "consultation"
+        ? "We received your consultation request | The Hacker Smith"
+        : "We received your inquiry | The Hacker Smith",
     text: `Hello ${data.name},
 
 Thank you for your interest in The Hacker Smith.
 
-We have received your inquiry and will contact you soon.
+We have received your ${data.intent === "consultation" ? "free consultation request" : "inquiry"}${
+      data.programTitle ? ` about the ${data.programTitle} program` : ""
+    } and will contact you soon.
 
 Regards,
 The Hacker Smith Team`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#172033">
-        <h2 style="color:#06b6d4">The Hacker Smith</h2>
+        <h2 style="color:#2e6bff">The Hacker Smith</h2>
         <h3>Hello ${name},</h3>
         <p>Thank you for your interest in The Hacker Smith.</p>
-        <p>We have successfully received your inquiry. Our team will contact you soon with the next steps.</p>
+        <p>We have received your ${
+          data.intent === "consultation" ? "free consultation request" : "inquiry"
+        }${data.programTitle ? ` about the <strong>${program}</strong> program` : ""}. Our team will contact you soon with the next steps.</p>
         <p>Regards,<br><strong>The Hacker Smith Team</strong></p>
         <hr />
         <small>Practical Technology Education</small>
@@ -81,20 +95,25 @@ The Hacker Smith Team`,
     from,
     to: adminEmail,
     replyTo: data.email,
-    subject: "New Enrollment Inquiry | The Hacker Smith",
-    text: `New enrollment inquiry
+    subject: `New ${requestType} | The Hacker Smith`,
+    text: `New ${requestType.toLowerCase()}
 
 Name: ${data.name}
 Email: ${data.email}
 Contact: ${data.contactNumber}
-Experience: ${data.experienceLevel}`,
+Experience: ${data.experienceLevel}
+Program: ${data.programTitle ?? "Not specified"}${
+      data.goal ? `\nGoal/Question: ${data.goal}` : ""
+    }`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#172033">
-        <h2 style="color:#06b6d4">New Enrollment Inquiry</h2>
+        <h2 style="color:#2e6bff">New ${requestType}</h2>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Contact:</strong> ${phone}</p>
         <p><strong>Experience:</strong> ${experience}</p>
+        <p><strong>Program:</strong> ${program}</p>
+        ${goal ? `<p><strong>Goal / Question:</strong> ${goal}</p>` : ""}
         <hr />
         <small>The Hacker Smith Enrollment System</small>
       </div>
