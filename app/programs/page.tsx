@@ -1,70 +1,70 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock3 } from "lucide-react";
 
-import ProgramCard from "@/components/ProgramCard";
-import { pilotProgram, programs } from "@/data/programs";
+import { ProgramCard } from "@/components/ProgramsSection";
+import { programs } from "@/data/programs";
+import { promoConfig, pricing, usd } from "@/data/site-config";
 
-export const metadata = {
-  title: "Programs | The Hacker Smith",
+export const metadata: Metadata = {
+  title: "Career Accelerator Programs — Cybersecurity, Ethical Hacking, Data Science & AI",
   description:
-    "Explore The Hacker Smith's first small-group Ethical Hacking Foundation pilot.",
+    "Compare The Hacker Smith's three six-month career accelerator programs: SOC Analyst, Ethical Hacking, and Data Science & AI. Hands-on labs, guided projects, capstone, and career preparation — all at $999 introductory pricing.",
+  alternates: { canonical: "/programs" },
 };
 
 export default function ProgramsPage() {
   return (
-    <main className="min-h-screen bg-base text-ink">
-      <section className="border-b border-white/10 pb-14 pt-32 sm:pb-16 md:pt-36">
-        <div className="shell max-w-4xl text-center">
-          <p className="mb-5 font-mono text-xs text-[#D59B3D]">Program profiles</p>
-          <h1 className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl md:text-6xl">
-            Find the program that matches your starting point
+    <main>
+      <section className="relative isolate overflow-hidden border-b border-line pb-14 pt-14 sm:pt-16">
+        <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="shell relative">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-mist">
+            <Link href="/" className="transition-colors hover:text-cyanx">
+              Home
+            </Link>
+            <span aria-hidden="true" className="mx-2 text-muted">/</span>
+            <span className="text-ink">Programs</span>
+          </nav>
+
+          <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl">
+            Flagship Career Accelerator Programs
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            We are validating a beginner-friendly Ethical Hacking Foundation
-            program before expanding into additional subjects and pathways.
+          <p className="body-text mt-5 max-w-2xl">
+            Three structured six-month pathways, one proven learning system.
+            Every program includes hands-on labs, guided projects, a capstone,
+            and career preparation.
           </p>
-        </div>
-      </section>
-
-      <section className="border-b border-white/10 py-12 md:py-16">
-        <div className="shell">
-          {pilotProgram && (
-            <div className="mx-auto max-w-md">
-              <ProgramCard program={pilotProgram} />
-            </div>
+          {promoConfig.enabled && (
+            <p className="chip mt-6 !border-cyanx/30 !bg-cyanx/[0.08] !text-cyanx">
+              <Clock3 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              All programs: {usd(pricing.regularPriceUsd)} regular ·{" "}
+              {usd(pricing.introductoryPriceUsd)} introductory · save{" "}
+              {usd(pricing.savingsUsd)}
+            </p>
           )}
-          <div className="mt-16 border-t border-white/10 pt-10">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs text-[#D59B3D]">Planned pathways</p>
-              <h2 className="mt-3 text-3xl font-medium tracking-[-0.02em] text-white">Explore the full learning map</h2>
-              <p className="mt-3 text-base leading-7 text-slate-300">These outlines show the subjects and depth we plan to offer. Only Ethical Hacking Foundation is currently accepting enquiries.</p>
-            </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {programs.filter((program) => program.slug !== pilotProgram?.slug).map((program) => (
-                <ProgramCard key={program.slug} program={program} />
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section className="section">
         <div className="shell">
-          <div className="rounded-2xl border border-white/10 bg-[#161A22] px-6 py-10 text-center sm:px-10 sm:py-12">
-            <p className="font-mono text-xs text-[#D59B3D]">
-              Not sure where to start?
-            </p>
-            <h2 className="mt-4 text-3xl font-medium text-white sm:text-4xl">
-              Ask about the pilot
+          <div className="grid gap-6 lg:grid-cols-3">
+            {programs.map((program) => (
+              <ProgramCard key={program.slug} program={program} />
+            ))}
+          </div>
+
+          <div className="card mt-12 p-7 md:p-8">
+            <h2 className="text-xl font-semibold text-ink">
+              Not sure which program fits your goals?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-              Tell us about your goals and experience. We will share pilot details and let you know when other pathways are ready.
+            <p className="body-text mt-3 max-w-2xl">
+              Book a free consultation. We will review your background, your
+              target role, and help you choose the program that gives you the
+              strongest path forward.
             </p>
-            <Link
-              href="/enroll"
-              className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-[#02141c] transition-colors hover:bg-brand-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-px"
-            >
-              Request Pilot Details
+            <Link href="/enroll?intent=consultation" className="btn-primary mt-6">
+              Book a Free Consultation
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
