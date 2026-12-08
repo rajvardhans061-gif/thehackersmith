@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, GraduationCap, Terminal } from "lucide-react";
+import { ArrowRight, GraduationCap, Terminal } from "lucide-react";
 
-import { promoConfig, pricing, usd } from "@/data/site-config";
+import { promoConfig } from "@/data/site-config";
+import WhatsAppCta from "@/components/WhatsAppCta";
+import { HeroPricingLine, PriceIntro } from "@/components/PricingDisplay";
 
 export default function Hero() {
   return (
@@ -40,11 +42,15 @@ export default function Hero() {
                 Explore Career Programs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/enroll?intent=consultation" className="btn-secondary">
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                Book a Free Consultation
-              </Link>
+              <WhatsAppCta label="WhatsApp Us" className="btn-secondary" />
             </div>
+
+            <Link
+              href="/enroll?intent=consultation"
+              className="mt-3 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-mist underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanx"
+            >
+              Or book a free consultation →
+            </Link>
 
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-mist">
               {[
@@ -95,14 +101,14 @@ export default function Hero() {
                     </div>
                   </div>
                   <span className="text-sm font-bold tabular-nums text-ink">
-                    {usd(pricing.introductoryPriceUsd)}
+                    <PriceIntro />
                   </span>
                 </div>
               ))}
 
               <div className="mt-1 flex items-center justify-between rounded-xl border border-cyanx/25 bg-cyanx/[0.06] px-4 py-3">
                 <p className="text-xs font-medium text-[#BFEFF8]">
-                  Regular price {usd(pricing.regularPriceUsd)} · Save {usd(pricing.savingsUsd)} today
+                  <HeroPricingLine />
                 </p>
                 <span className="rounded-md bg-cyanx px-2 py-1 text-[11px] font-bold text-slate-950">
                   INTRO

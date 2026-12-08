@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
+import CountrySelector from "@/components/CountrySelector";
+
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Programs", href: "/#programs" },
@@ -67,6 +69,7 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 lg:flex">
+          <CountrySelector />
           <Link href="/enroll?intent=consultation" className="btn-secondary !py-2.5">
             Book a Free Consultation
           </Link>
@@ -103,6 +106,10 @@ export default function Navbar() {
             ))}
 
             <div className="my-2 h-px bg-line" />
+
+            <div className="px-2 py-1">
+              <CountrySelector align="left" />
+            </div>
 
             <Link
               href="/enroll?intent=consultation"
