@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CheckCircle2, Clock3 } from "lucide-react";
 
 import { programs, type Program } from "@/data/programs";
-import { pricing, usd } from "@/data/site-config";
+import { PricingCardBox } from "@/components/PricingDisplay";
 
 export function ProgramCard({ program }: { program: Program }) {
   const Icon = program.icon;
@@ -35,19 +35,8 @@ export function ProgramCard({ program }: { program: Program }) {
         ))}
       </ul>
 
-      {/* Pricing — identical for every program */}
-      <div className="mt-6 rounded-xl border border-line bg-surface p-4">
-        <div className="flex items-baseline gap-3">
-          <p className="price-intro">{usd(pricing.introductoryPriceUsd)}</p>
-          <p className="price-strike">{usd(pricing.regularPriceUsd)}</p>
-          <span className="rounded-md bg-cyanx px-2 py-0.5 text-[11px] font-bold text-slate-950">
-            SAVE {usd(pricing.savingsUsd)}
-          </span>
-        </div>
-        <p className="mt-1.5 text-xs text-muted">
-          Introductory price · USD · Payment details confirmed before enrollment
-        </p>
-      </div>
+      {/* Pricing — identical for every program, follows selected country */}
+      <PricingCardBox />
 
       {/* CTAs */}
       <div className="mt-6 flex flex-col gap-2.5 pt-1 sm:flex-row">

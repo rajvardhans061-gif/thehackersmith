@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { siteConfig } from "@/data/site-config";
+import WhatsAppCta from "@/components/WhatsAppCta";
+import { PricingFaqAnswer } from "@/components/PricingDisplay";
 
 const faqs = [
   {
@@ -19,9 +21,8 @@ const faqs = [
       "Each flagship program runs for six months, with live weekend sessions plus structured labs, assignments, and projects between sessions.",
   },
   {
-    question: "What is included in the $999 price?",
-    answer:
-      "Six months of structured, instructor-led learning; hands-on labs and learning resources; guided projects and real-world case studies; a capstone project with portfolio development; and resume, LinkedIn, and interview preparation. Regular pricing is $1,499 — $999 is the current introductory price.",
+    question: "What is included in the program price?",
+    answer: "",
   },
   {
     question: "Are practical labs included?",
@@ -76,21 +77,36 @@ export default function FAQ() {
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-sm leading-7 text-mist">{answer}</p>
+              <p className="mt-3 text-sm leading-7 text-mist">
+                {question === "What is included in the program price?" ? (
+                  <PricingFaqAnswer />
+                ) : (
+                  answer
+                )}
+              </p>
             </details>
           ))}
         </div>
 
-        <p className="mt-6 text-center text-sm text-mist">
-          Still deciding?{" "}
-          <Link
-            href="/enroll?intent=consultation"
-            className="font-medium text-cyanx underline underline-offset-4 hover:text-cyanx-soft"
-          >
-            Book a free consultation
-          </Link>{" "}
-          and we will help you choose.
-        </p>
+        <div className="mt-8 flex flex-col items-center gap-4">
+          <p className="text-center text-sm font-medium text-ink">
+            Still Have Questions? Chat With Us
+          </p>
+          <WhatsAppCta
+            label="Chat With Us on WhatsApp"
+            className="btn-primary inline-flex items-center gap-2"
+          />
+          <p className="text-center text-sm text-mist">
+            Still deciding?{" "}
+            <Link
+              href="/enroll?intent=consultation"
+              className="font-medium text-cyanx underline underline-offset-4 hover:text-cyanx-soft"
+            >
+              Book a free consultation
+            </Link>{" "}
+            and we will help you choose.
+          </p>
+        </div>
       </div>
     </section>
   );

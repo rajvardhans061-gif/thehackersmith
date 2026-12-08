@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
-import { promoConfig, usd, valueStack } from "@/data/site-config";
-import { pricing } from "@/data/site-config";
+import { promoConfig, valueStack } from "@/data/site-config";
+import WhatsAppCta from "@/components/WhatsAppCta";
+import { FinalCtaPromo } from "@/components/PricingDisplay";
 
 export default function FinalCTA() {
   return (
@@ -28,22 +29,20 @@ export default function FinalCTA() {
                     {promoConfig.nextCohortLabel} · {promoConfig.label}
                   </p>
                   <p className="mt-1 text-sm leading-6 text-mist">
-                    Enroll at {usd(pricing.introductoryPriceUsd)} instead of{" "}
-                    {usd(pricing.regularPriceUsd)} and save {usd(pricing.savingsUsd)}
-                    {promoConfig.deadline ? `. ${promoConfig.deadline}` : "."}
+                    <FinalCtaPromo />
                   </p>
                 </div>
               )}
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/#programs" className="btn-primary">
-                  Explore Programs
+                <Link href="/enroll" className="btn-primary">
+                  Enroll Now
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link href="/enroll?intent=consultation" className="btn-secondary">
-                  <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                  Book a Free Consultation
-                </Link>
+                <WhatsAppCta
+                  label="WhatsApp Consultation"
+                  className="btn-secondary inline-flex items-center justify-center gap-2"
+                />
               </div>
             </div>
 

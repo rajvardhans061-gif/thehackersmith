@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Linkedin, Youtube, Github, Mail, MessageCircle } from "lucide-react";
 
-import { pricing, siteConfig, usd } from "@/data/site-config";
+import { siteConfig } from "@/data/site-config";
 import { programs } from "@/data/programs";
+import { FooterPricingLine } from "@/components/PricingDisplay";
 
 const socials = [
   { icon: Linkedin, href: "https://www.linkedin.com/company/the-hacker-smith", label: "LinkedIn" },
@@ -77,7 +78,7 @@ export default function Footer() {
                 </li>
               ))}
               <li className="pt-1 text-xs text-muted">
-                All programs: 6 months · {usd(pricing.introductoryPriceUsd)} introductory
+                <FooterPricingLine />
               </li>
             </ul>
           </nav>
@@ -165,7 +166,7 @@ export default function Footer() {
             © {new Date().getFullYear()} The Hacker Smith. All rights reserved.
           </p>
           <p className="text-xs text-muted">
-            Practical Technology Education · Learn \u2192 Practice \u2192 Build \u2192 Advance
+            Practical Technology Education · Learn → Practice → Build → Advance
           </p>
         </div>
       </div>
