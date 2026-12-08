@@ -7,7 +7,9 @@ import type { FormEvent } from "react";
 import { CalendarCheck, GraduationCap } from "lucide-react";
 
 import { programs, getProgramBySlug } from "@/data/programs";
-import { pricing, siteConfig, usd } from "@/data/site-config";
+import { siteConfig } from "@/data/site-config";
+import { useCountry } from "@/components/CountryProvider";
+import { countryPricingConfig, formatPrice, getCountryName } from "@/data/countries";
 import { track } from "@vercel/analytics";
 
 const experienceOptions = [
@@ -45,6 +47,12 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
   );
 
   const selectedProgram = getProgramBySlug(programSlug) ?? programs[0];
+  const { country } = useCountry();
+  const countryPricing = countryPricingConfig[country];
+  const optionPriceLabel =
+    countryPricing.introductoryPrice != null
+      ? formatPrice(countryPricing.introductoryPrice, countryPricing.currency)
+      : "Contact for pricing";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,6 +75,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
     try {
       track(isConsultation ? "consultation_submitted" : "enrollment_submitted", {
         program: selectedProgram.slug,
+        country,
       });
 
       const response = await fetch("/api/enroll", {
@@ -84,6 +93,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
           intent: isConsultation ? "consultation" : "enrollment",
           goal: goalText,
           website,
+          selectedCountry: country,
         }),
       });
 
@@ -157,9 +167,19 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
             Program: <span className="text-cyanx">{selectedProgram.title}</span>
           </p>
           <p className="mt-1 text-xs leading-5 text-mist">
-            {selectedProgram.duration} · Regular price {usd(pricing.regularPriceUsd)} ·
-            Introductory price <strong className="text-ink">{usd(pricing.introductoryPriceUsd)}</strong>{" "}
-            (save {usd(pricing.savingsUsd)})
+            {selectedProgram.duration} · Selected country: {getCountryName(country)} ·{" "}
+            {countryPricing.introductoryPrice != null ? (
+              <>
+                Regular price {formatPrice(countryPricing.regularPrice ?? 0, countryPricing.currency)} ·{" "}
+                Introductory price{" "}
+                <strong className="text-ink">
+                  {formatPrice(countryPricing.introductoryPrice, countryPricing.currency)}
+                </strong>{" "}
+                (save {formatPrice(countryPricing.savings ?? 0, countryPricing.currency)})
+              </>
+            ) : (
+              <>India pricing is being finalized — our team will confirm current INR pricing with you.</>
+            )}
           </p>
         </div>
       </div>
@@ -260,7 +280,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
           >
             {programs.map((program) => (
               <option key={program.slug} value={program.slug}>
-                {program.title} — {program.duration} — {usd(pricing.introductoryPriceUsd)}
+                {program.title} — {program.duration} — {optionPriceLabel}
               </option>
             ))}
           </select>

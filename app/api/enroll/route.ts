@@ -111,6 +111,11 @@ export async function POST(request: Request) {
 
     const goal = typeof body.goal === "string" ? body.goal.trim().slice(0, 500) : "";
 
+    const selectedCountry =
+      typeof body.selectedCountry === "string"
+        ? body.selectedCountry.trim().slice(0, 40)
+        : "";
+
     // 9. Read Google configuration
     const endpoint = process.env.GOOGLE_APPS_SCRIPT_URL?.trim();
     const secret = process.env.THS_ENROLLMENT_SECRET?.trim();
@@ -222,6 +227,7 @@ export async function POST(request: Request) {
         programTitle: programTitle || programSlug || undefined,
         intent,
         goal: goal || undefined,
+        selectedCountry: selectedCountry || undefined,
       });
 
       emailSent = true;

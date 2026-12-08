@@ -31,6 +31,7 @@ interface EnrollmentEmailData {
   programTitle?: string;
   intent?: "enrollment" | "consultation";
   goal?: string;
+  selectedCountry?: string;
 }
 
 export async function sendEnrollmentEmails(
@@ -55,6 +56,9 @@ export async function sendEnrollmentEmails(
   const experience = escapeHtml(data.experienceLevel);
   const program = escapeHtml(data.programTitle ?? "Not specified");
   const goal = data.goal ? escapeHtml(data.goal) : "";
+  const selectedCountry = data.selectedCountry
+    ? escapeHtml(data.selectedCountry)
+    : "";
   const requestType =
     data.intent === "consultation" ? "Free Consultation Request" : "Enrollment Inquiry";
 
@@ -103,6 +107,8 @@ Email: ${data.email}
 Contact: ${data.contactNumber}
 Experience: ${data.experienceLevel}
 Program: ${data.programTitle ?? "Not specified"}${
+      data.selectedCountry ? `\nSelected Country: ${data.selectedCountry}` : ""
+    }${
       data.goal ? `\nGoal/Question: ${data.goal}` : ""
     }`,
     html: `
@@ -113,6 +119,7 @@ Program: ${data.programTitle ?? "Not specified"}${
         <p><strong>Contact:</strong> ${phone}</p>
         <p><strong>Experience:</strong> ${experience}</p>
         <p><strong>Program:</strong> ${program}</p>
+        ${selectedCountry ? `<p><strong>Selected Country:</strong> ${selectedCountry}</p>` : ""}
         ${goal ? `<p><strong>Goal / Question:</strong> ${goal}</p>` : ""}
         <hr />
         <small>The Hacker Smith Enrollment System</small>
