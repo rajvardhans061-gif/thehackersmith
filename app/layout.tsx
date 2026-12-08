@@ -5,6 +5,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import StickyMobileCTA from "@/components/StickyMobileCTA";
+import { CountryProvider } from "@/components/CountryProvider";
 import { siteConfig } from "@/data/site-config";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -77,10 +79,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-base font-sans text-ink antialiased">
-        <Navbar />
-        {children}
+        <CountryProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </CountryProvider>
         <FloatingWhatsApp />
-        <Footer />
+        <StickyMobileCTA />
         <Analytics />
         <script
           type="application/ld+json"

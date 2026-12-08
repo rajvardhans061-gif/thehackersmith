@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import EnrollmentForm from "@/components/EnrollmentForm";
-import { pricing, usd } from "@/data/site-config";
+import { EnrollIntroLine } from "@/components/PricingDisplay";
 
 export const metadata: Metadata = {
   title: "Enroll or Book a Free Consultation",
@@ -28,9 +28,10 @@ export default function EnrollPage({
 
           <p className="body-text mx-auto mt-4 max-w-2xl">
             Choose a flagship program and submit an enrollment inquiry, or book
-            a free consultation to talk through your goals first. All three
-            programs: 6 months · {usd(pricing.introductoryPriceUsd)} introductory (regular{" "}
-            {usd(pricing.regularPriceUsd)}).
+            a free consultation to talk through your goals first.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#BFEFF8]">
+            <EnrollIntroLine />
           </p>
         </div>
 

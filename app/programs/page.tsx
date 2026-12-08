@@ -4,12 +4,13 @@ import { ArrowRight, Clock3 } from "lucide-react";
 
 import { ProgramCard } from "@/components/ProgramsSection";
 import { programs } from "@/data/programs";
-import { promoConfig, pricing, usd } from "@/data/site-config";
+import { promoConfig } from "@/data/site-config";
+import { PricingSummaryLine } from "@/components/PricingDisplay";
 
 export const metadata: Metadata = {
   title: "Career Accelerator Programs — Cybersecurity, Ethical Hacking, Data Science & AI",
   description:
-    "Compare The Hacker Smith's three six-month career accelerator programs: SOC Analyst, Ethical Hacking, and Data Science & AI. Hands-on labs, guided projects, capstone, and career preparation — all at $999 introductory pricing.",
+    "Compare The Hacker Smith's three six-month career accelerator programs: SOC Analyst, Ethical Hacking, and Data Science & AI. Hands-on labs, guided projects, capstone, and career preparation — all at one introductory price.",
   alternates: { canonical: "/programs" },
 };
 
@@ -38,9 +39,7 @@ export default function ProgramsPage() {
           {promoConfig.enabled && (
             <p className="chip mt-6 !border-cyanx/30 !bg-cyanx/[0.08] !text-cyanx">
               <Clock3 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-              All programs: {usd(pricing.regularPriceUsd)} regular ·{" "}
-              {usd(pricing.introductoryPriceUsd)} introductory · save{" "}
-              {usd(pricing.savingsUsd)}
+              <PricingSummaryLine />
             </p>
           )}
         </div>
