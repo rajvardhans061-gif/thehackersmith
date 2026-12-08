@@ -19,7 +19,15 @@ import {
 } from "lucide-react";
 
 import { getProgramBySlug, programs } from "@/data/programs";
-import { pricing, promoConfig, siteConfig, usd, valueStack } from "@/data/site-config";
+import { pricing, promoConfig, siteConfig, valueStack } from "@/data/site-config";
+import WhatsAppCta from "@/components/WhatsAppCta";
+import {
+  EnrollCtaLabel,
+  PricingBigBlock,
+  PricingDetailBlock,
+  PricingFaqAnswer,
+  PriceAfterDuration,
+} from "@/components/PricingDisplay";
 
 type ProgramPageProps = {
   params: Promise<{ slug: string }>;
@@ -139,9 +147,11 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
                   Enroll Now
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link href="/enroll?intent=consultation" className="btn-secondary">
-                  Book a Free Consultation
-                </Link>
+                <WhatsAppCta
+                  label="WhatsApp Us"
+                  className="btn-secondary inline-flex items-center justify-center gap-2"
+                  programTitle={program.title}
+                />
               </div>
 
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist">
@@ -161,15 +171,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyanx">
                 Program Pricing
               </p>
-              <div className="mt-4 flex items-baseline gap-3">
-                <p className="text-4xl font-bold tabular-nums text-white">
-                  {usd(pricing.introductoryPriceUsd)}
-                </p>
-                <p className="price-strike">{usd(pricing.regularPriceUsd)}</p>
-              </div>
-              <p className="mt-2 rounded-lg border border-cyanx/25 bg-cyanx/[0.07] px-3 py-2 text-sm font-medium text-[#BFEFF8]">
-                Save {usd(pricing.savingsUsd)} with introductory pricing
-              </p>
+              <PricingDetailBlock />
               <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
                 {valueStack.slice(0, 5).map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-mist">
@@ -370,17 +372,9 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             One simple price. Everything included.
           </h2>
           <div className="card mt-10 p-8 md:p-10">
-            <div className="flex flex-wrap items-baseline justify-center gap-4">
-              <p className="text-5xl font-bold tabular-nums text-white">
-                {usd(pricing.introductoryPriceUsd)}
-              </p>
-              <p className="price-strike !text-lg">{usd(pricing.regularPriceUsd)}</p>
-              <span className="rounded-lg bg-cyanx px-3 py-1.5 text-sm font-bold text-slate-950">
-                SAVE {usd(pricing.savingsUsd)}
-              </span>
-            </div>
+            <PricingBigBlock />
             <p className="mt-3 text-sm text-mist">
-              {program.duration} program · USD · {promoConfig.nextCohortLabel}
+              {program.duration} program · {promoConfig.nextCohortLabel}
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href={`/enroll?program=${program.slug}`} className="btn-primary">
@@ -423,7 +417,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
               },
               {
                 question: "How much does the program cost?",
-                answer: `The regular price is ${usd(pricing.regularPriceUsd)}. The current introductory price is ${usd(pricing.introductoryPriceUsd)} — a saving of ${usd(pricing.savingsUsd)}. All three flagship programs share the same price.`,
+                answer: "",
               },
               {
                 question: "Do you guarantee a job after the program?",
@@ -441,7 +435,13 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-7 text-mist">{answer}</p>
+                <p className="mt-3 text-sm leading-7 text-mist">
+                  {question === "How much does the program cost?" ? (
+                    <PricingFaqAnswer />
+                  ) : (
+                    answer
+                  )}
+                </p>
               </details>
             ))}
           </div>
@@ -463,11 +463,13 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href={`/enroll?program=${program.slug}`} className="btn-primary">
                 <Rocket className="h-4 w-4" aria-hidden="true" />
-                Enroll Now — {usd(pricing.introductoryPriceUsd)}
+                <EnrollCtaLabel />
               </Link>
-              <Link href="/enroll?intent=consultation" className="btn-secondary">
-                Book a Free Consultation
-              </Link>
+              <WhatsAppCta
+                label="Ask on WhatsApp"
+                className="btn-secondary inline-flex items-center justify-center gap-2"
+                programTitle={program.title}
+              />
             </div>
           </div>
 
@@ -491,7 +493,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
                     <div className="flex-1">
                       <p className="text-sm font-semibold text-ink">{other.title}</p>
                       <p className="mt-0.5 text-xs text-muted">
-                        6 Months · {usd(pricing.introductoryPriceUsd)}
+                        <PriceAfterDuration duration="6 Months" />
                       </p>
                     </div>
                     <ArrowRight
