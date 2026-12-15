@@ -10,7 +10,7 @@ import CountrySelector from "@/components/CountrySelector";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Programs", href: "/#programs" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Learning Experience", href: "/#learning-experience" },
   { label: "Contact", href: "/#contact" },
 ];

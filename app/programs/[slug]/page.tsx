@@ -109,6 +109,31 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Programs",
+        item: `${siteConfig.url}/programs`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: program.title,
+        item: `${siteConfig.url}/programs/${program.slug}`,
+      },
+    ],
+  };
+
   return (
     <main>
       {/* 1. Hero */}
@@ -511,6 +536,10 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </main>
   );
