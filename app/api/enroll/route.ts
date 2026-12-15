@@ -99,7 +99,24 @@ export async function POST(request: Request) {
       );
     }
 
-    // 8. Read Google configuration
+    // 8. Optional context fields (program + intent + goal) for notifications
+    const programSlug =
+      typeof body.programSlug === "string" ? body.programSlug.trim() : "";
+
+    const programTitle =
+      typeof body.programTitle === "string" ? body.programTitle.trim() : "";
+
+    const intent =
+      body.intent === "consultation" ? "consultation" : "enrollment";
+
+    const goal = typeof body.goal === "string" ? body.goal.trim().slice(0, 500) : "";
+
+    const selectedCountry =
+      typeof body.selectedCountry === "string"
+        ? body.selectedCountry.trim().slice(0, 40)
+        : "";
+
+    // 9. Read Google configuration
     const endpoint = process.env.GOOGLE_APPS_SCRIPT_URL?.trim();
     const secret = process.env.THS_ENROLLMENT_SECRET?.trim();
 
@@ -112,7 +129,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 9. Validate Apps Script URL
+    // 10. Validate Apps Script URL
     let endpointUrl: URL;
 
     try {
@@ -136,7 +153,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 10. Save enrollment in Google Sheets
+    // 11. Save enrollment in Google Sheets
     let response: Response;
 
     try {
@@ -165,7 +182,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 11. Parse Apps Script response
+    // 12. Parse Apps Script response
     const responseText = await response.text();
 
     let result: AppsScriptResponse;
@@ -183,7 +200,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 12. Confirm successful Google Sheets saving
+    // 13. Confirm successful Google Sheets saving
     if (!response.ok || result.success !== true) {
       console.error("Apps Script submission failed:", {
         status: response.status,
@@ -198,7 +215,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 13. Send Zoho email notifications
+    // 14. Send Zoho email notifications
     let emailSent = false;
 
     try {
@@ -207,6 +224,10 @@ export async function POST(request: Request) {
         email,
         contactNumber,
         experienceLevel,
+        programTitle: programTitle || programSlug || undefined,
+        intent,
+        goal: goal || undefined,
+        selectedCountry: selectedCountry || undefined,
       });
 
       emailSent = true;
@@ -217,7 +238,7 @@ export async function POST(request: Request) {
       console.error("Enrollment saved, but email delivery failed:", emailError);
     }
 
-    // 14. Return successful enrollment response
+    // 15. Return successful enrollment response
     return NextResponse.json({
       success: true,
       message: "Your inquiry has been received.",

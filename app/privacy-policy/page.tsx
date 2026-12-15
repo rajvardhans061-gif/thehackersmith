@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy Information | The Hacker Smith",
+  title: "Privacy Policy Information",
   description:
     "Current information about data submitted through The Hacker Smith website.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 const collectedInformation = [
