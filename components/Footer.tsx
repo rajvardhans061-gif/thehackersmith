@@ -90,7 +90,7 @@ export default function Footer() {
             </h3>
             <ul className="mt-5 space-y-3.5">
               {[
-                { label: "About Us", href: "/#about" },
+                { label: "About Us", href: "/about" },
                 { label: "Learning Experience", href: "/#learning-experience" },
                 { label: "FAQ", href: "/#faq" },
                 { label: "Book a Free Consultation", href: "/enroll?intent=consultation" },
