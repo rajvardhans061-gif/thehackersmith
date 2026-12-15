@@ -67,7 +67,7 @@ const organizationJsonLd = {
   description: siteConfig.description,
   url: siteConfig.url,
   email: siteConfig.contactEmail,
-  areaServed: "United States",
+  areaServed: ["United States", "United Kingdom", "India"],
   sameAs: siteConfig.socials.map((social) => social.href),
 };
 

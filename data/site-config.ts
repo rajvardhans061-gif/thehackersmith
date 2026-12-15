@@ -9,7 +9,7 @@ export const siteConfig = {
   tagline: "Practical, career-focused technology education.",
   description:
     "The Hacker Smith provides practical, career-focused technology education designed to help learners develop real-world skills through structured learning, hands-on projects, and guided career development.",
-  url: "https://thehackersmith.com", // TODO: confirm production domain
+  url: "https://thehackersmith.com", // Production domain (confirmed)
   contactEmail: "training@thehackersmith.com",
   whatsappNumber: "917415370530", // Official WhatsApp Business number: +91 74153 70530
   socials: [
