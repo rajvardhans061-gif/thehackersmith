@@ -3,9 +3,8 @@ import { MessageCircle } from "lucide-react";
 import { generalWhatsAppUrl } from "@/data/whatsapp";
 
 /**
- * Floating WhatsApp button, visible on every page.
- * On mobile it sits above the sticky bottom action bar so the two never
- * overlap; on desktop it rests in the bottom-right corner.
+ * Floating WhatsApp button on desktop viewports.
+ * Mobile uses StickyMobileCTA so bottom actions remain coordinated and uncluttered.
  */
 export default function FloatingWhatsApp() {
   return (
@@ -14,10 +13,10 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with The Hacker Smith on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 hidden min-h-12 items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-base lg:inline-flex"
+      className="no-print fixed bottom-6 right-6 z-40 hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-guild-teal/25 bg-guild-teal px-4 py-2.5 text-sm font-semibold text-white shadow-editorial-lg transition-colors duration-150 hover:bg-[#0B5E57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal focus-visible:ring-offset-2 focus-visible:ring-offset-guild-ivory print:hidden lg:inline-flex"
     >
-      <MessageCircle className="h-5 w-5" aria-hidden="true" />
-      WhatsApp
+      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>WhatsApp</span>
     </a>
   );
 }

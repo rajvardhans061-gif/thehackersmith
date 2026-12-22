@@ -1,9 +1,14 @@
 
 import nodemailer from "nodemailer";
 
+const stripHeaderControls = (value: string) =>
+  value.replace(/[\r\n\u0000-\u001F\u007F]+/g, " ").trim();
+
+const parsedPort = Number(process.env.SMTP_PORT || 465);
+
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 465),
+  port: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465,
   secure: process.env.SMTP_SECURE === "true",
   auth: {
     user: process.env.SMTP_USER,
@@ -37,22 +42,26 @@ interface EnrollmentEmailData {
 export async function sendEnrollmentEmails(
   data: EnrollmentEmailData
 ) {
-  const from = `"The Hacker Smith" <${process.env.SMTP_FROM}>`;
-  const adminEmail = process.env.ADMIN_EMAIL;
+  const smtpFrom = stripHeaderControls(process.env.SMTP_FROM || "");
+  const adminEmail = stripHeaderControls(process.env.ADMIN_EMAIL || "");
+  const from = `"The Hacker Smith" <${smtpFrom}>`;
 
   if (
     !process.env.SMTP_HOST ||
     !process.env.SMTP_USER ||
     !process.env.SMTP_PASS ||
-    !process.env.SMTP_FROM ||
+    !smtpFrom ||
     !adminEmail
   ) {
     throw new Error("Email configuration is incomplete.");
   }
 
-  const name = escapeHtml(data.name);
-  const email = escapeHtml(data.email);
-  const phone = escapeHtml(data.contactNumber);
+  const safeRecipient = stripHeaderControls(data.email);
+  const safeNamePlain = stripHeaderControls(data.name);
+  const name = escapeHtml(safeNamePlain);
+  const email = escapeHtml(safeRecipient);
+  const contactDisplay = data.contactNumber.trim() || "Not provided";
+  const phone = escapeHtml(contactDisplay);
   const experience = escapeHtml(data.experienceLevel);
   const program = escapeHtml(data.programTitle ?? "Not specified");
   const goal = data.goal ? escapeHtml(data.goal) : "";
@@ -64,13 +73,13 @@ export async function sendEnrollmentEmails(
 
   const applicantEmail = transporter.sendMail({
     from,
-    to: data.email,
-    replyTo: process.env.SMTP_FROM,
+    to: safeRecipient,
+    replyTo: smtpFrom,
     subject:
       data.intent === "consultation"
         ? "We received your consultation request | The Hacker Smith"
         : "We received your inquiry | The Hacker Smith",
-    text: `Hello ${data.name},
+    text: `Hello ${safeNamePlain},
 
 Thank you for your interest in The Hacker Smith.
 
@@ -81,8 +90,8 @@ We have received your ${data.intent === "consultation" ? "free consultation requ
 Regards,
 The Hacker Smith Team`,
     html: `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#172033">
-        <h2 style="color:#2e6bff">The Hacker Smith</h2>
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#0B1324">
+        <h2 style="color:#1D4ED8">The Hacker Smith</h2>
         <h3>Hello ${name},</h3>
         <p>Thank you for your interest in The Hacker Smith.</p>
         <p>We have received your ${
@@ -98,13 +107,13 @@ The Hacker Smith Team`,
   const adminNotification = transporter.sendMail({
     from,
     to: adminEmail,
-    replyTo: data.email,
+    replyTo: safeRecipient,
     subject: `New ${requestType} | The Hacker Smith`,
     text: `New ${requestType.toLowerCase()}
 
-Name: ${data.name}
-Email: ${data.email}
-Contact: ${data.contactNumber}
+Name: ${safeNamePlain}
+Email: ${safeRecipient}
+Contact: ${contactDisplay}
 Experience: ${data.experienceLevel}
 Program: ${data.programTitle ?? "Not specified"}${
       data.selectedCountry ? `\nSelected Country: ${data.selectedCountry}` : ""
@@ -112,8 +121,8 @@ Program: ${data.programTitle ?? "Not specified"}${
       data.goal ? `\nGoal/Question: ${data.goal}` : ""
     }`,
     html: `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#172033">
-        <h2 style="color:#2e6bff">New ${requestType}</h2>
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px;color:#0B1324">
+        <h2 style="color:#1D4ED8">New ${requestType}</h2>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Contact:</strong> ${phone}</p>

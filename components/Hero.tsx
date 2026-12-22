@@ -1,119 +1,202 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Terminal } from "lucide-react";
+import { ArrowRight, FileDown } from "lucide-react";
 
+import { programs } from "@/data/programs";
 import { promoConfig } from "@/data/site-config";
 import WhatsAppCta from "@/components/WhatsAppCta";
-import { HeroPricingLine, PriceIntro } from "@/components/PricingDisplay";
+import {
+  HeroPricingLine,
+  HeroPromoLine,
+  PriceIntro,
+  PriceRegular,
+} from "@/components/PricingDisplay";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden border-b border-line pb-20 pt-16 sm:pt-20 lg:pb-24 lg:pt-24"
+      className="relative border-b border-guild-rule bg-guild-ink text-guild-ivory"
     >
-      {/* Subtle background treatment */}
-      <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="bg-grid-faint pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="shell py-12 sm:py-16 lg:py-20">
+        <div className="grid items-stretch gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+          {/* Left: Editorial US Bootcamp Proposition */}
+          <div className="flex flex-col justify-between">
+            <div>
+              {promoConfig.enabled && (
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-guild-teal-bright">
+                  <HeroPromoLine />
+                </p>
+              )}
 
-      <div className="shell relative">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* Copy */}
-          <div className="animate-fade-up">
-            {promoConfig.enabled && (
-              <p className="chip mb-6 !border-brand/40 !bg-brand/10 !text-[13px] !text-[#BFD2FF]">
-                <span className="mr-1 h-1.5 w-1.5 rounded-full bg-cyanx" aria-hidden="true" />
-                {promoConfig.label} — {promoConfig.message}
+              <h1 className="heading-xl mt-5 max-w-2xl text-guild-ivory">
+                Practical Cybersecurity &amp; Data Bootcamps{" "}
+                <span className="font-normal italic text-guild-ivory/90">
+                  Built Around Real Labs.
+                </span>
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-7 text-guild-ivory/85 md:text-lg">
+                Live, instructor-led weekend bootcamps in{" "}
+                <strong className="font-semibold text-guild-ivory">
+                  SOC Analysis &amp; Cyber Defense
+                </strong>
+                ,{" "}
+                <strong className="font-semibold text-guild-ivory">
+                  Ethical Hacking &amp; Penetration Testing
+                </strong>
+                , and{" "}
+                <strong className="font-semibold text-guild-ivory">
+                  Data Science &amp; AI
+                </strong>{" "}
+                — built for US, UK, and Indian career switchers who want
+                documented lab evidence and transparent tuition, not slide decks
+                or five-figure bootcamp debt.
               </p>
-            )}
 
-            <h1 className="max-w-2xl text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.6rem]">
-              Build Real-World Tech Skills.{" "}
-              <span className="text-gradient">Accelerate Your Career.</span>
-            </h1>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href="#programs" className="btn-primary">
+                  Explore Bootcamps
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+                <WhatsAppCta label="Ask on WhatsApp" className="btn-secondary-dark" />
+              </div>
 
-            <p className="body-text mt-6 max-w-xl">
-              Career-focused education in Cybersecurity, Ethical Hacking, Data
-              Science and AI. Learn through practical projects, structured
-              programs, and hands-on experience.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="#programs" className="btn-primary">
-                Explore Career Programs
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <WhatsAppCta label="WhatsApp Us" className="btn-secondary" />
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm">
+                <Link
+                  href="/enroll?intent=consultation"
+                  className="inline-flex items-center gap-1.5 font-medium text-guild-ivory/90 underline decoration-guild-ivory/35 underline-offset-4 transition-colors hover:text-guild-ivory hover:decoration-guild-teal-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
+                >
+                  Book a free consultation →
+                </Link>
+                <Link
+                  href="#compare-programs"
+                  className="inline-flex items-center gap-1.5 font-medium text-guild-teal-bright underline decoration-guild-teal-bright/40 underline-offset-4 transition-colors hover:text-guild-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
+                >
+                  Compare all 3 tracks ↓
+                </Link>
+                <a
+                  href="/brochures/soc-analyst-cyber-defense-bootcamp-brochure.pdf"
+                  download
+                  className="inline-flex items-center gap-1.5 font-medium text-guild-ivory/80 underline decoration-guild-ivory/30 underline-offset-4 transition-colors hover:text-guild-teal-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
+                >
+                  <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  SOC Brochure (PDF)
+                </a>
+                <a
+                  href="/brochures/ethical-hacking-penetration-testing-bootcamp-brochure.pdf"
+                  download
+                  className="inline-flex items-center gap-1.5 font-medium text-guild-ivory/80 underline decoration-guild-ivory/30 underline-offset-4 transition-colors hover:text-guild-teal-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
+                >
+                  <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Ethical Hacking Brochure (PDF)
+                </a>
+                <a
+                  href="/brochures/data-science-ai-career-bootcamp-brochure.pdf"
+                  download
+                  className="inline-flex items-center gap-1.5 font-medium text-guild-ivory/80 underline decoration-guild-ivory/30 underline-offset-4 transition-colors hover:text-guild-teal-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
+                >
+                  <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Data Science &amp; AI Brochure (PDF)
+                </a>
+              </div>
             </div>
 
-            <Link
-              href="/enroll?intent=consultation"
-              className="mt-3 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-mist underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanx"
-            >
-              Or book a free consultation →
-            </Link>
-
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-mist">
-              {[
-                "Six-month structured programs",
-                "Hands-on labs and projects",
-                "Live instructor-led sessions",
-              ].map((item) => (
-                <span key={item} className="inline-flex items-center gap-2 before:h-1.5 before:w-1.5 before:rounded-full before:bg-cyanx before:content-['']">
-                  {item}
-                </span>
-              ))}
+            <div className="mt-9 grid gap-4 border-t border-guild-rule-dark pt-5 sm:grid-cols-3">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-guild-teal-bright">
+                  Weekly Pace
+                </p>
+                <p className="mt-1 text-xs leading-5 text-guild-ivory/80">
+                  6 months live weekends (cyber tracks: 24 wks, ~7 hrs/wk, ~168 hrs)
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-guild-teal-bright">
+                  Method &amp; Balance
+                </p>
+                <p className="mt-1 text-xs leading-5 text-guild-ivory/80">
+                  ~70% practical lab execution &amp; 30% core concepts after baseline check
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-guild-teal-bright">
+                  Verified Output
+                </p>
+                <p className="mt-1 text-xs leading-5 text-guild-ivory/80">
+                  8 investigation/audit reports (cyber tracks), capstone &amp; mock viva
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Visual: program snapshot panel */}
+          {/* Right: Editorial Studio Frame + Bootcamp Tuition Ledger */}
           <aside
-            aria-label="Program overview"
-            className="animate-fade-up relative overflow-hidden rounded-2xl border border-line bg-surface shadow-card-lg"
+            aria-label="Bootcamp tracks overview"
+            className="flex flex-col overflow-hidden rounded-xl border border-guild-rule-dark bg-guild-ink-soft"
           >
-            <div className="flex items-center justify-between border-b border-line px-6 py-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand/40 bg-brand/10 text-cyanx">
-                  <Terminal className="h-[18px] w-[18px]" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink">Flagship Programs</p>
-                  <p className="font-mono text-xs text-muted">CAREER ACCELERATORS · 6 MONTHS</p>
-                </div>
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-guild-rule-dark bg-guild-ink">
+              <Image
+                src="/images/editorial/hero-studio.jpg"
+                alt="Practitioner workstation in natural daylight with notebook and security terminal"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-guild-ink/85 via-guild-ink/20 to-transparent"
+              />
+              <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between gap-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-guild-ivory/90">
+                  Live Online Bootcamps · 6 Months
+                </p>
+                <p className="font-mono text-[11px] text-guild-teal-bright">
+                  USA · UK · INDIA
+                </p>
               </div>
-              <GraduationCap className="h-5 w-5 text-muted" aria-hidden="true" />
             </div>
 
-            <div className="space-y-3 p-6">
-              {[
-                { code: "SOC", name: "SOC Analyst Career Accelerator", domain: "Cybersecurity" },
-                { code: "EHC", name: "Ethical Hacking Career Accelerator", domain: "Offensive Security" },
-                { code: "DSA", name: "Data Science & AI Career Accelerator", domain: "Data & AI" },
-              ].map((program) => (
-                <div
+            <div className="divide-y divide-guild-rule-dark px-5 py-2">
+              {programs.map((program) => (
+                <Link
                   key={program.code}
-                  className="flex items-center justify-between rounded-xl border border-line bg-panel px-4 py-3.5 transition-colors hover:border-brand/40"
+                  href={`/programs/${program.slug}`}
+                  className="group flex items-center justify-between gap-4 py-3.5 transition-colors hover:text-guild-teal-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-semibold text-cyanx">{program.code}</span>
+                  <div className="flex items-baseline gap-3.5">
+                    <span className="font-mono text-xs font-semibold text-guild-teal-bright">
+                      {program.code}
+                    </span>
                     <div>
-                      <p className="text-sm font-medium leading-5 text-ink">{program.name}</p>
-                      <p className="text-xs text-muted">{program.domain}</p>
+                      <p className="text-sm font-semibold text-guild-ivory transition-colors group-hover:text-guild-teal-bright">
+                        {program.title}
+                      </p>
+                      <p className="text-xs text-guild-ivory/65">
+                        {program.domain} · {program.durationWeeksLabel}
+                      </p>
                     </div>
                   </div>
-                  <span className="text-sm font-bold tabular-nums text-ink">
-                    <PriceIntro />
-                  </span>
-                </div>
+                  <div className="shrink-0 text-right">
+                    <span className="block font-mono text-sm font-semibold tabular-nums text-guild-ivory">
+                      <PriceIntro />
+                    </span>
+                    <span className="block font-mono text-[11px] tabular-nums text-guild-ivory/50 line-through">
+                      <PriceRegular />
+                    </span>
+                  </div>
+                </Link>
               ))}
+            </div>
 
-              <div className="mt-1 flex items-center justify-between rounded-xl border border-cyanx/25 bg-cyanx/[0.06] px-4 py-3">
-                <p className="text-xs font-medium text-[#BFEFF8]">
-                  <HeroPricingLine />
-                </p>
-                <span className="rounded-md bg-cyanx px-2 py-1 text-[11px] font-bold text-slate-950">
-                  INTRO
-                </span>
-              </div>
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-guild-rule-dark bg-guild-ink px-5 py-3.5">
+              <p className="font-mono text-xs text-guild-ivory/80">
+                <HeroPricingLine />
+              </p>
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-guild-teal-bright">
+                Current Batch Offer
+              </span>
             </div>
           </aside>
         </div>

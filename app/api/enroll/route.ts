@@ -1,8 +1,18 @@
 
 import { NextResponse } from "next/server";
+import {
+  buildAppsScriptPayload,
+  resolveEnrollmentContext,
+} from "@/lib/enrollment-payload";
 import { sendEnrollmentEmails } from "@/lib/mailer";
+import { checkRateLimit, extractRateLimitKey } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const MAX_BODY_BYTES = 16_000;
+const ENROLL_RATE_LIMIT = 6;
+const ENROLL_RATE_WINDOW_MS = 60_000;
 
 const allowedExperienceLevels = [
   "Beginner",
@@ -18,20 +28,50 @@ type AppsScriptResponse = {
   message?: string;
 };
 
+function jsonResponse(
+  payload: Record<string, unknown>,
+  status: number,
+  extraHeaders?: Record<string, string>
+) {
+  return NextResponse.json(payload, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
+  });
+}
+
 function errorResponse(message: string, status: number) {
-  return NextResponse.json(
-    { success: false, error: message },
-    { status }
-  );
+  return jsonResponse({ success: false, error: message }, status);
 }
 
 export async function POST(request: Request) {
   try {
-    // 1. Read request body
+    // 1. Payload size guard + rate limiting
+    const contentLengthHeader = request.headers.get("content-length");
+    if (contentLengthHeader) {
+      const contentLength = Number.parseInt(contentLengthHeader, 10);
+      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        return errorResponse("Request payload is too large.", 400);
+      }
+    }
+
+    let rawText: string;
+    try {
+      rawText = await request.text();
+    } catch {
+      return errorResponse("Invalid request data.", 400);
+    }
+
+    if (Buffer.byteLength(rawText, "utf8") > MAX_BODY_BYTES) {
+      return errorResponse("Request payload is too large.", 400);
+    }
+
     let body: Record<string, unknown>;
 
     try {
-      body = await request.json();
+      body = JSON.parse(rawText) as Record<string, unknown>;
     } catch {
       return errorResponse("Invalid request data.", 400);
     }
@@ -45,7 +85,24 @@ export async function POST(request: Request) {
       typeof body.website === "string" ? body.website.trim() : "";
 
     if (website) {
-      return NextResponse.json({ success: true });
+      return jsonResponse({ success: true }, 200);
+    }
+
+    const rate = checkRateLimit(`enroll:${extractRateLimitKey(request)}`, {
+      limit: ENROLL_RATE_LIMIT,
+      windowMs: ENROLL_RATE_WINDOW_MS,
+    });
+
+    if (!rate.allowed) {
+      return jsonResponse(
+        {
+          success: false,
+          error:
+            "Too many requests sent in a short time. Please wait a minute and try again.",
+        },
+        429,
+        { "Retry-After": String(rate.retryAfterSeconds) }
+      );
     }
 
     // 3. Extract fields
@@ -78,17 +135,19 @@ export async function POST(request: Request) {
       return errorResponse("Please enter a valid email address.", 400);
     }
 
-    // 6. Validate phone
-    const normalizedPhone = contactNumber.replace(/[\s().-]/g, "");
+    // 6. Validate optional phone
+    if (contactNumber.length > 0) {
+      const normalizedPhone = contactNumber.replace(/[\s().-]/g, "");
 
-    if (
-      contactNumber.length > 25 ||
-      !/^\+?[0-9]{7,15}$/.test(normalizedPhone)
-    ) {
-      return errorResponse(
-        "Please enter a valid contact number, including country code if applicable.",
-        400
-      );
+      if (
+        contactNumber.length > 25 ||
+        !/^\+?[0-9]{7,15}$/.test(normalizedPhone)
+      ) {
+        return errorResponse(
+          "Please enter a valid contact number, including country code if applicable.",
+          400
+        );
+      }
     }
 
     // 7. Validate experience
@@ -99,22 +158,31 @@ export async function POST(request: Request) {
       );
     }
 
-    // 8. Optional context fields (program + intent + goal) for notifications
-    const programSlug =
-      typeof body.programSlug === "string" ? body.programSlug.trim() : "";
+    // 8. Canonical program, country, and tuition derivation (server-authoritative)
+    const resolved = resolveEnrollmentContext({
+      rawProgramSlug: body.programSlug,
+      rawCountry: body.selectedCountry,
+      rawProgramFee: body.programFee,
+      rawFeeCurrency: body.feeCurrency,
+    });
 
-    const programTitle =
-      typeof body.programTitle === "string" ? body.programTitle.trim() : "";
+    if (!resolved.ok) {
+      return errorResponse(resolved.error, 400);
+    }
+
+    const context = resolved.value;
+    const programTitle = context.programInterest;
+    const selectedCountry = context.countryCode;
 
     const intent =
       body.intent === "consultation" ? "consultation" : "enrollment";
 
-    const goal = typeof body.goal === "string" ? body.goal.trim().slice(0, 500) : "";
-
-    const selectedCountry =
-      typeof body.selectedCountry === "string"
-        ? body.selectedCountry.trim().slice(0, 40)
-        : "";
+    const goal =
+      typeof body.goal === "string"
+        ? body.goal.trim().slice(0, 500)
+        : typeof body.learningGoal === "string"
+          ? body.learningGoal.trim().slice(0, 500)
+          : "";
 
     // 9. Read Google configuration
     const endpoint = process.env.GOOGLE_APPS_SCRIPT_URL?.trim();
@@ -162,13 +230,17 @@ export async function POST(request: Request) {
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify({
-          secret,
-          name,
-          email,
-          contactNumber,
-          experienceLevel,
-        }),
+        body: JSON.stringify(
+          buildAppsScriptPayload({
+            secret,
+            name,
+            email,
+            experienceLevel,
+            contactNumber,
+            learningGoal: goal,
+            context,
+          })
+        ),
         cache: "no-store",
         redirect: "follow",
         signal: AbortSignal.timeout(15000),
@@ -224,7 +296,7 @@ export async function POST(request: Request) {
         email,
         contactNumber,
         experienceLevel,
-        programTitle: programTitle || programSlug || undefined,
+        programTitle: programTitle || undefined,
         intent,
         goal: goal || undefined,
         selectedCountry: selectedCountry || undefined,
@@ -239,11 +311,14 @@ export async function POST(request: Request) {
     }
 
     // 15. Return successful enrollment response
-    return NextResponse.json({
-      success: true,
-      message: "Your inquiry has been received.",
-      emailSent,
-    });
+    return jsonResponse(
+      {
+        success: true,
+        message: "Your inquiry has been received.",
+        emailSent,
+      },
+      200
+    );
 
   } catch (error) {
     console.error("THS enrollment request failed:", error);

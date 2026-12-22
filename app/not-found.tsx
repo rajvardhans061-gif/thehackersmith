@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="section min-h-[65vh] bg-base">
+    <main className="section min-h-[65vh] bg-guild-ivory">
       <div className="shell mx-auto max-w-2xl text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-brand/30 bg-brand/10 text-cyanx">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-guild-rule bg-guild-vellum text-guild-teal shadow-editorial">
           <Compass className="h-8 w-8" aria-hidden="true" />
         </span>
         <p className="section-label mt-6">404 · Page Not Found</p>
-        <h1 className="heading-lg mt-4">This page doesn&apos;t exist.</h1>
+        <h1 className="heading-lg mt-3">This page doesn&apos;t exist.</h1>
         <p className="body-text mt-4">
           The link may be outdated or mistyped. Everything we offer is one
           click away: our three six-month career accelerator programs, verified
@@ -33,11 +33,11 @@ export default function NotFound() {
           </Link>
         </div>
 
-        <p className="mt-6 text-sm leading-6 text-mist">
+        <p className="mt-6 text-sm leading-6 text-guild-slate">
           Not sure which program fits your goals?{" "}
           <Link
             href="/enroll?intent=consultation"
-            className="font-medium text-cyanx underline underline-offset-4 hover:text-cyanx-soft"
+            className="font-semibold text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
           >
             Book a free consultation
           </Link>{" "}

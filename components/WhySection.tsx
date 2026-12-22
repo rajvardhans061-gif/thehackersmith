@@ -1,78 +1,86 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, Building2, GraduationCap, RefreshCcw, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const reasons = [
   {
-    icon: Building2,
-    title: "Industry-relevant curriculum",
+    index: "01",
+    title: "Baseline-tuned cohort pacing",
     description:
-      "Topics are selected around the tools, workflows, and problems that show up in real entry-level technology roles — not around a textbook table of contents.",
+      "Cybersecurity learners complete a 45–60 minute pre-training skills check across networking, OS logs, and scripting so Months 1 and 2 build momentum without repeating what you already know.",
   },
   {
-    icon: Briefcase,
-    title: "Practical learning methodology",
+    index: "02",
+    title: "70% hands-on lab execution",
     description:
-      "Every concept is followed by an exercise, a lab, or a project. You spend your time doing the work, not just watching someone else explain it.",
+      "You spend ~7 hours per week practicing on real tasks: packet captures in Wireshark, Windows Event IDs, SPL/KQL detection rules, Nmap scans, Burp Suite requests, or Python/SQL notebooks.",
   },
   {
-    icon: Sparkles,
-    title: "Hands-on labs",
+    index: "03",
+    title: "Authorized environments & scope discipline",
     description:
-      "Practice in guided lab environments where it is safe to break things, repeat exercises, and build genuine confidence with real tooling.",
+      "All offensive and defensive security labs use isolated virtual machines and supplied datasets—reinforcing rules of engagement and lawful assessment habits from Week 01.",
   },
   {
-    icon: RefreshCcw,
-    title: "Project-based learning",
+    index: "04",
+    title: "Evidence reports that stand up in interviews",
     description:
-      "Each phase of the program produces work you keep: investigations, test reports, dashboards, and analyses that become your portfolio.",
+      "Each cybersecurity project records your objective, lab setup, steps, log/query evidence, findings, caveats, and remediation—producing concrete work samples you can walk through aloud.",
   },
   {
-    icon: GraduationCap,
-    title: "Structured learning paths",
+    index: "05",
+    title: "Transparent regional tuition",
     description:
-      "A clear six-month sequence removes the guesswork of self-study. You always know what to learn next and why it matters for your goal.",
+      "Avoid $10,000+ university bootcamp debt or self-paced video isolation. Current Batch Offer rates are published upfront ($999 USA · £999 UK · ₹39,999 India) and confirmed in writing.",
   },
   {
-    icon: Briefcase,
-    title: "Career preparation built in",
+    index: "06",
+    title: "Honest career & viva preparation",
     description:
-      "Resume and portfolio guidance, LinkedIn feedback, and interview practice are part of the final month — not an optional extra.",
+      "Month 6 covers evidence-based resume mapping, LinkedIn positioning, and mock technical interviews—with zero fabricated placement percentages or false job guarantees.",
   },
 ];
 
 export default function WhySection() {
   return (
-    <section id="about" className="section border-t border-line bg-surface">
+    <section
+      id="about"
+      className="section border-t border-guild-rule bg-guild-sand/55"
+    >
       <div className="shell">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="section-label">Why The Hacker Smith</p>
-          <h2 className="heading-lg mt-4">
-            Practical education is how tech careers actually start.
-          </h2>
-          <p className="body-text mt-4">
-            Employers hire people who can demonstrate skills. Our programs are
-            built to get you to that point, step by step, with structure and
-            support along the way.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="card card-hover p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand/30 bg-brand/10 text-cyanx">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 text-base font-semibold text-ink">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-mist">{description}</p>
+        <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="section-label">Why The Hacker Smith</p>
+            <h2 className="heading-lg mt-3">
+              Built like a practitioner bench, not a passive video library.
+            </h2>
+            <p className="body-text mt-4">
+              Hiring managers test whether you can inspect logs, separate false
+              positives from real exposure, and explain your findings clearly. Every
+              bootcamp focuses on reproducible proof over marketing hype.
+            </p>
+            <div className="mt-8">
+              <Link href="/#compare-programs" className="btn-secondary">
+                <span>Compare all three bootcamps</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
             </div>
-          ))}
-        </div>
+          </div>
 
-        <div className="mt-10 text-center">
-          <Link href="/#programs" className="btn-secondary">
-            Compare the three programs
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            {reasons.map(({ index, title, description }) => (
+              <div key={title} className="border-t border-guild-rule pt-5">
+                <p className="font-mono text-xs font-medium tracking-[0.14em] tabular-nums text-guild-teal">
+                  {index}
+                </p>
+                <h3 className="mt-2.5 font-display text-lg font-semibold text-guild-ink">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-guild-slate">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

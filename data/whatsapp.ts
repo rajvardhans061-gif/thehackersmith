@@ -1,12 +1,10 @@
 /**
- * WhatsApp URL helpers — plain module, safe to import from both server and
- * client components. The official WhatsApp Business number lives in
- * data/site-config.ts.
+ * WhatsApp URL helpers — plain module safe to import from server and client components.
  */
 import { siteConfig } from "@/data/site-config";
 
 export const WHATSAPP_GENERAL_MESSAGE =
-  "Hello The Hacker Smith, I am interested in your six-month career accelerator programs. Please share the program details, curriculum, pricing, and enrollment information.";
+  "Hello The Hacker Smith, I am interested in your 6-month live bootcamps. Please share cohort details, curriculum brochures, tuition, and next steps.";
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;

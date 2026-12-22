@@ -59,7 +59,6 @@ export default function TestimonialGallery() {
         event.preventDefault();
         goNext();
       } else if (event.key === "Tab") {
-        // Minimal focus trap: cycle among the lightbox controls.
         const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
           "button:not([disabled])",
         );
@@ -104,35 +103,36 @@ export default function TestimonialGallery() {
 
   return (
     <>
-      {/* Gallery grid */}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Gallery masonry */}
+      <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
         {testimonialGalleryItems.map((item, index) => (
           <figure
             key={item.src}
-            className="group overflow-hidden rounded-xl border border-line bg-surface"
+            className="group mb-6 break-inside-avoid overflow-hidden rounded-xl border border-guild-rule bg-guild-vellum shadow-editorial transition-colors hover:border-guild-ink/25"
           >
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
               aria-label={`Enlarge screenshot: ${item.caption}`}
-              className="relative block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+              className="relative block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-guild-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-guild-ivory"
             >
               <Image
                 src={item.src}
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
+                priority={index === 0}
                 unoptimized
                 className="h-auto w-full"
               />
               <span
-                className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-base/80 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 sm:h-8 sm:w-8"
+                className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-guild-rule-dark bg-guild-ink/90 text-guild-ivory opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 sm:h-8 sm:w-8"
                 aria-hidden="true"
               >
                 <Maximize2 className="h-4 w-4" />
               </span>
             </button>
-            <figcaption className="border-t border-line px-4 py-3 text-xs leading-5 text-muted">
+            <figcaption className="border-t border-guild-rule px-4 py-3 text-xs leading-5 text-guild-slate">
               {item.caption}
             </figcaption>
           </figure>
@@ -145,7 +145,7 @@ export default function TestimonialGallery() {
           role="dialog"
           aria-modal="true"
           aria-label="Enlarged testimonial screenshot"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-base/95 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-guild-ink/95 p-4 backdrop-blur-sm sm:p-6"
           onClick={close}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -161,13 +161,13 @@ export default function TestimonialGallery() {
               type="button"
               onClick={close}
               aria-label="Close enlarged screenshot"
-              className="absolute -top-1 right-0 z-10 inline-flex h-11 w-11 -translate-y-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx sm:top-2 sm:right-2 sm:translate-y-0"
+              className="absolute -top-1 right-0 z-10 inline-flex h-11 w-11 -translate-y-full items-center justify-center rounded-full border border-guild-rule-dark bg-guild-ivory/10 text-guild-ivory transition-colors hover:bg-guild-ivory/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright sm:right-2 sm:top-2 sm:translate-y-0"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
             {/* Enlarged screenshot */}
-            <div className="flex w-full flex-1 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface">
+            <div className="flex w-full flex-1 items-center justify-center overflow-hidden rounded-xl border border-guild-rule-dark bg-guild-ink">
               <Image
                 src={testimonialGalleryItems[openIndex].src}
                 alt={testimonialGalleryItems[openIndex].alt}
@@ -180,9 +180,9 @@ export default function TestimonialGallery() {
             </div>
 
             {/* Caption */}
-            <p className="mt-4 max-w-3xl text-center text-sm leading-6 text-mist">
+            <p className="mt-4 max-w-3xl text-center text-sm leading-6 text-guild-ivory/85">
               {testimonialGalleryItems[openIndex].caption}
-              <span className="mt-1 block font-mono text-xs text-muted">
+              <span className="mt-1 block font-mono text-xs text-guild-ivory/60">
                 {openIndex + 1} / {count} · screenshot served exactly as
                 recorded
               </span>
@@ -195,7 +195,7 @@ export default function TestimonialGallery() {
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous screenshot"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-guild-rule-dark bg-guild-ivory/10 text-guild-ivory transition-colors hover:bg-guild-ivory/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -203,7 +203,7 @@ export default function TestimonialGallery() {
                   type="button"
                   onClick={goNext}
                   aria-label="Next screenshot"
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-guild-rule-dark bg-guild-ivory/10 text-guild-ivory transition-colors hover:bg-guild-ivory/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

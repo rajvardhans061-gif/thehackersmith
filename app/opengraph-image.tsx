@@ -19,9 +19,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#050B14",
+          backgroundColor: "#0B1324",
           backgroundImage:
-            "linear-gradient(135deg, #050B14 0%, #0A1C33 55%, #0D2540 100%)",
+            "linear-gradient(135deg, #0B1324 0%, #131F3A 60%, #162036 100%)",
           padding: "72px",
           position: "relative",
         }}
@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
             right: 0,
             height: 8,
             backgroundImage:
-              "linear-gradient(90deg, #20C9D8 0%, #2E6BFF 50%, #20C9D8 100%)",
+              "linear-gradient(90deg, #0F766E 0%, #1D4ED8 55%, #2DD4BF 100%)",
           }}
         />
 
@@ -54,17 +54,17 @@ export default function OpenGraphImage() {
               justifyContent: "center",
               width: 88,
               height: 88,
-              borderRadius: 24,
-              backgroundColor: "#0D2540",
-              border: "2px solid #20C9D8",
+              borderRadius: 18,
+              backgroundColor: "#162036",
+              border: "2px solid #2DD4BF",
             }}
           >
             <div
               style={{
                 display: "flex",
-                fontSize: 44,
+                fontSize: 42,
                 fontWeight: 800,
-                color: "#20C9D8",
+                color: "#2DD4BF",
                 letterSpacing: 1,
               }}
             >
@@ -74,10 +74,10 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 72,
+              fontSize: 68,
               fontWeight: 800,
-              color: "#FFFFFF",
-              letterSpacing: 4,
+              color: "#F7F6F2",
+              letterSpacing: 3,
             }}
           >
             THE HACKER SMITH
@@ -88,43 +88,35 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            marginTop: 40,
+            marginTop: 36,
             fontSize: 34,
-            fontWeight: 500,
-            color: "#20C9D8",
+            fontWeight: 600,
+            color: "#2DD4BF",
           }}
         >
-          Practical Technology Education
+          Live Online Technology Bootcamps
         </div>
 
-        {/* Domain row */}
+        {/* Domain row (editorial ruled cadence, no pill clutter) */}
         <div
           style={{
             display: "flex",
-            marginTop: 56,
-            gap: 20,
+            marginTop: 48,
+            padding: "16px 36px",
+            borderTop: "1px solid rgba(247, 246, 242, 0.2)",
+            borderBottom: "1px solid rgba(247, 246, 242, 0.2)",
+            gap: 24,
             alignItems: "center",
+            fontSize: 24,
+            fontWeight: 500,
+            color: "#F7F6F2",
           }}
         >
-          {["Cybersecurity", "Ethical Hacking", "Data Science & AI"].map(
-            (item) => (
-              <div
-                key={item}
-                style={{
-                  display: "flex",
-                  padding: "12px 28px",
-                  borderRadius: 999,
-                  border: "1px solid rgba(32, 201, 216, 0.4)",
-                  backgroundColor: "rgba(32, 201, 216, 0.08)",
-                  fontSize: 26,
-                  fontWeight: 600,
-                  color: "#BFEFF8",
-                }}
-              >
-                {item}
-              </div>
-            )
-          )}
+          <span>SOC Analyst</span>
+          <span style={{ color: "#2DD4BF" }}>·</span>
+          <span>Ethical Hacking</span>
+          <span style={{ color: "#2DD4BF" }}>·</span>
+          <span>Data Science &amp; AI</span>
         </div>
 
         {/* Bottom line */}
@@ -134,11 +126,11 @@ export default function OpenGraphImage() {
             position: "absolute",
             bottom: 48,
             fontSize: 22,
-            color: "#64748B",
-            letterSpacing: 2,
+            color: "#94A3B8",
+            letterSpacing: 1.5,
           }}
         >
-          Six-month career accelerator programs · thehackersmith.com
+          24-week live cohorts · USA · UK · India · thehackersmith.com
         </div>
       </div>
     ),

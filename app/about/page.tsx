@@ -7,9 +7,9 @@ import { programs } from "@/data/programs";
 import { siteConfig, valueStack } from "@/data/site-config";
 
 export const metadata: Metadata = {
-  title: "About Us — Founder & Teaching Approach",
+  title: "About Us — Founder, Practitioner Approach & Bootcamp Standards",
   description:
-    "Meet The Hacker Smith: a founder-led technology education venture teaching cybersecurity, ethical hacking, and data science & AI through structured, hands-on six-month career accelerator programs.",
+    "Meet The Hacker Smith: a practitioner-led technology bootcamp serving the US, UK, and India across cybersecurity defense, ethical hacking, and applied data science.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,19 +17,22 @@ export default function AboutPage() {
   return (
     <main>
       {/* Intro */}
-      <section className="relative isolate overflow-hidden border-b border-line pb-14 pt-14 sm:pt-16">
-        <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="bg-grid-faint pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="shell relative">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-mist">
-            <Link href="/" className="transition-colors hover:text-cyanx">
+      <section className="border-b border-guild-rule bg-guild-ivory pb-14 pt-12 sm:pt-16">
+        <div className="shell">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 font-mono text-xs uppercase tracking-[0.1em] text-guild-muted"
+          >
+            <Link href="/" className="transition-colors hover:text-guild-cobalt">
               Home
             </Link>
-            <span aria-hidden="true" className="mx-2 text-muted">/</span>
-            <span className="text-ink">About Us</span>
+            <span aria-hidden="true" className="mx-2 text-guild-muted">
+              /
+            </span>
+            <span className="text-guild-ink">About Us</span>
           </nav>
 
-          <div className="mx-auto max-w-3xl">
+          <div className="max-w-3xl">
             <p className="section-label">About The Hacker Smith</p>
             <h1 className="heading-xl mt-4">
               Practical education, taught by a practitioner.
@@ -39,47 +42,49 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founder & instructor (reuses the verified founder section) */}
+      {/* Founder & instructor */}
       <Founder />
 
       {/* What we teach */}
-      <section className="section border-t border-line">
+      <section className="section border-t border-guild-rule bg-guild-ivory">
         <div className="shell">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="section-label">What We Teach</p>
-            <h2 className="heading-lg mt-4">
-              Three flagship career accelerator programs.
-            </h2>
-            <p className="body-text mt-4">
-              Every program runs for six months and follows the same proven
-              structure: foundations, core technical skills, tools, advanced
-              practice, real-world projects, and a portfolio-ready capstone.
+          <div className="grid gap-6 border-b border-guild-rule pb-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <div>
+              <p className="section-label">Bootcamp Tracks</p>
+              <h2 className="heading-lg mt-3">
+                Three structured six-month bootcamps.
+              </h2>
+            </div>
+            <p className="body-text lg:pb-1">
+              Every cohort progresses from foundations through guided labs,
+              documented weekly outputs, milestone reviews, a portfolio capstone,
+              and technical interview defense.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {programs.map((program) => {
               const Icon = program.icon;
               return (
                 <Link
                   key={program.slug}
                   href={`/programs/${program.slug}`}
-                  className="card card-hover group flex h-full flex-col p-6"
+                  className="card card-hover group flex h-full flex-col p-6 md:p-7"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand/30 bg-brand/10 text-cyanx">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-guild-rule bg-guild-ivory text-guild-teal">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 text-lg font-semibold leading-6 text-ink">
+                  <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-guild-teal">
+                    {program.domain} · {program.durationWeeksLabel}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-guild-ink">
                     {program.title}
                   </h3>
-                  <p className="mt-1 text-xs uppercase tracking-wider text-muted">
-                    {program.domain} · {program.duration}
-                  </p>
-                  <p className="mt-3 text-sm leading-6 text-mist">
+                  <p className="mt-3 text-sm leading-6 text-guild-slate">
                     {program.tagline}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-cyanx">
-                    View curriculum
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-guild-cobalt">
+                    View syllabus
                     <ArrowRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-1"
                       aria-hidden="true"
@@ -93,67 +98,87 @@ export default function AboutPage() {
       </section>
 
       {/* How we teach */}
-      <section className="section border-t border-line bg-surface">
+      <section className="section border-t border-guild-rule bg-guild-sand/55">
         <div className="shell">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <div>
-              <p className="section-label">How We Teach</p>
-              <h2 className="heading-lg mt-4">
-                Structured learning, honest outcomes.
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <p className="section-label">Teaching Standard</p>
+              <h2 className="heading-lg mt-3">
+                Structured weekly labs, honest expectations.
               </h2>
               <p className="body-text mt-4">
-                Our programs combine live instructor-led weekend sessions with
-                hands-on labs, guided assignments, and projects you keep. We
-                publish only feedback we can verify from recorded sessions, and
-                we are always upfront about what enrollment does and does not
-                include.
+                Cybersecurity bootcamps average ~7 hours weekly (~168 total hours,
+                ~70% practical / 30% theory) following a 45–60 minute baseline
+                assessment. We publish verbatim feedback from recorded live
+                cohorts and confirm all enrollment, schedule, and lab terms in
+                writing before any payment.
               </p>
-              <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-muted">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyanx" aria-hidden="true" />
-                <span>
-                  We provide preparation and guidance only — we never promise
-                  job placement or employment outcomes.
-                </span>
+              <p className="mt-5 flex items-start gap-2.5 rounded-lg border border-guild-rule bg-guild-vellum p-4 text-sm leading-6 text-guild-slate">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-guild-teal"
+                  aria-hidden="true"
+                />
+                <span>{siteConfig.disclaimers.outcomeNotice}</span>
               </p>
             </div>
-            <ul className="space-y-3">
-              {valueStack.map((item) => (
+
+            <ol className="divide-y divide-guild-rule rounded-xl border border-guild-rule bg-guild-vellum px-6 shadow-editorial">
+              {valueStack.map((item, idx) => (
                 <li
                   key={item}
-                  className="card flex items-start gap-3 p-5 text-sm leading-6 text-mist"
+                  className="flex items-start gap-4 py-5 text-sm leading-6 text-guild-slate"
                 >
-                  <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-cyanx" aria-hidden="true" />
-                  {item}
+                  <span className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-guild-teal">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section className="section border-t border-line">
+      <section className="section border-t border-guild-rule bg-guild-ivory">
         <div className="shell">
-          <div className="card relative overflow-hidden p-8 md:p-10">
-            <div className="bg-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="relative flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="overflow-hidden rounded-2xl border border-guild-rule-dark bg-guild-ink p-8 text-guild-ivory shadow-editorial-lg md:p-12">
+            <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">
-                  Talk to us directly.
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-guild-teal-bright">
+                  Direct Admissions Contact
+                </p>
+                <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.015em] text-guild-ivory sm:text-3xl">
+                  Speak directly before enrolling.
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-mist">
-                  Questions about a program, your background, or which path
-                  fits your goals? Book a free, no-obligation consultation or
-                  email us — we will confirm all terms in writing before any
-                  payment.
+                <p className="mt-3 max-w-xl text-sm leading-7 text-guild-ivory/75">
+                  Questions on prerequisites, weekly timing, or regional pricing?
+                  Book a consultation or write to{" "}
+                  <a
+                    href={`mailto:${siteConfig.contactEmail}`}
+                    className="underline decoration-guild-ivory/40 underline-offset-4 hover:text-guild-teal-bright"
+                  >
+                    {siteConfig.contactEmail}
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href={`mailto:${siteConfig.secondaryEmail}`}
+                    className="underline decoration-guild-ivory/40 underline-offset-4 hover:text-guild-teal-bright"
+                  >
+                    {siteConfig.secondaryEmail}
+                  </a>
+                  .
                 </p>
               </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Link href="/enroll?intent=consultation" className="btn-primary">
-                  Book a Free Consultation
+                  Book Free Consultation
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <a href={`mailto:${siteConfig.contactEmail}`} className="btn-secondary">
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="btn-secondary-dark"
+                >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Email Us
                 </a>
