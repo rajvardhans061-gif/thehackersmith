@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -10,6 +9,7 @@ import { programs, getProgramBySlug } from "@/data/programs";
 import { siteConfig } from "@/data/site-config";
 import { useCountry } from "@/components/CountryProvider";
 import { countryPricingConfig, formatPrice, getCountryName } from "@/data/countries";
+import WhatsAppCta from "@/components/WhatsAppCta";
 import { track } from "@vercel/analytics";
 
 const experienceOptions = [
@@ -41,7 +41,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
   const [goal, setGoal] = useState(
     isConsultation
       ? `I would like to book a free consultation about the ${
-          getProgramBySlug(initialProgram)?.title ?? "career accelerator programs"
+          getProgramBySlug(initialProgram)?.title ?? "6-month bootcamps"
         }.`
       : ""
   );
@@ -49,10 +49,10 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
   const selectedProgram = getProgramBySlug(programSlug) ?? programs[0];
   const { country } = useCountry();
   const countryPricing = countryPricingConfig[country];
-  const optionPriceLabel =
-    countryPricing.introductoryPrice != null
-      ? formatPrice(countryPricing.introductoryPrice, countryPricing.currency)
-      : "Contact for pricing";
+  const optionPriceLabel = formatPrice(
+    countryPricing.introductoryPrice,
+    countryPricing.currency
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -128,17 +128,17 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
   }
 
   const fieldClass =
-    "w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink " +
-    "placeholder:text-muted outline-none transition focus:border-brand-bright " +
-    "focus:ring-1 focus:ring-brand-bright";
+    "w-full rounded-xl border border-guild-ink/20 bg-guild-vellum px-4 py-3 text-sm text-guild-ink " +
+    "placeholder:text-guild-muted outline-none transition focus:border-guild-cobalt " +
+    "focus:ring-2 focus:ring-guild-cobalt/20";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto max-w-2xl rounded-2xl border border-line bg-panel p-6 shadow-card sm:p-8"
+      className="mx-auto max-w-2xl rounded-2xl border border-guild-rule bg-guild-vellum p-6 shadow-editorial sm:p-10"
     >
       <div className="mb-7">
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanx">
+        <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-guild-teal">
           {isConsultation ? (
             <>
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
@@ -152,34 +152,35 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
           )}
         </p>
 
-        <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
+        <h2 className="mt-3 font-display text-2xl font-semibold text-guild-ink sm:text-3xl">
           {isConsultation ? "Book your free consultation" : "Start your enrollment"}
         </h2>
 
-        <p className="mt-2 text-sm leading-6 text-mist">
+        <p className="mt-2 text-sm leading-6 text-guild-slate">
           {isConsultation
             ? "Tell us about your background and goals. We will contact you to schedule a free, no-obligation consultation."
             : "Tell us about your background. We will contact you with program details, terms, and next steps. No payment is collected through this form."}
         </p>
 
-        <div className="mt-4 rounded-xl border border-line bg-surface p-4">
-          <p className="text-sm font-semibold text-ink">
-            Program: <span className="text-cyanx">{selectedProgram.title}</span>
+        <div className="mt-5 rounded-xl border border-guild-rule bg-guild-ivory p-4">
+          <p className="text-sm font-semibold text-guild-ink">
+            Program: <span className="text-guild-cobalt">{selectedProgram.title}</span>
           </p>
-          <p className="mt-1 text-xs leading-5 text-mist">
-            {selectedProgram.duration} · Selected country: {getCountryName(country)} ·{" "}
-            {countryPricing.introductoryPrice != null ? (
-              <>
-                Regular price {formatPrice(countryPricing.regularPrice ?? 0, countryPricing.currency)} ·{" "}
-                Introductory price{" "}
-                <strong className="text-ink">
-                  {formatPrice(countryPricing.introductoryPrice, countryPricing.currency)}
-                </strong>{" "}
-                (save {formatPrice(countryPricing.savings ?? 0, countryPricing.currency)})
-              </>
-            ) : (
-              <>India pricing is being finalized — our team will confirm current INR pricing with you.</>
-            )}
+          <p className="mt-1 text-xs leading-5 text-guild-slate">
+            {selectedProgram.duration} · Market: {getCountryName(country)} ({countryPricing.currency}) ·{" "}
+            Regular{" "}
+            <span className="font-mono tabular-nums">
+              {formatPrice(countryPricing.regularPrice, countryPricing.currency)}
+            </span>{" "}
+            · Current Batch Offer{" "}
+            <strong className="font-mono tabular-nums text-guild-ink">
+              {formatPrice(countryPricing.introductoryPrice, countryPricing.currency)}
+            </strong>{" "}
+            (save{" "}
+            <span className="font-mono tabular-nums text-guild-teal font-semibold">
+              {formatPrice(countryPricing.savings, countryPricing.currency)}
+            </span>
+            )
           </p>
         </div>
       </div>
@@ -203,7 +204,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
         <div>
           <label
             htmlFor="enroll-name"
-            className="mb-2 block text-sm font-medium text-[#D7DEEA]"
+            className="mb-2 block text-sm font-semibold text-guild-ink"
           >
             Full name *
           </label>
@@ -223,7 +224,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
         <div>
           <label
             htmlFor="enroll-email"
-            className="mb-2 block text-sm font-medium text-[#D7DEEA]"
+            className="mb-2 block text-sm font-semibold text-guild-ink"
           >
             Email address *
           </label>
@@ -242,7 +243,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
         <div>
           <label
             htmlFor="enroll-contact"
-            className="mb-2 block text-sm font-medium text-[#D7DEEA]"
+            className="mb-2 block text-sm font-semibold text-guild-ink"
           >
             Contact number
           </label>
@@ -254,11 +255,11 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
             inputMode="tel"
             maxLength={25}
             placeholder="+1 555 123 4567"
-            pattern="[+]?[0-9 ()().-]{7,25}"
+            pattern="\+?[0-9 \(\).\-]{7,25}"
             title="Enter a valid contact number, including country code if applicable."
             className={fieldClass}
           />
-          <p className="mt-2 text-xs text-muted">
+          <p className="mt-2 text-xs text-guild-muted">
             Optional. Include your country code.
           </p>
         </div>
@@ -266,7 +267,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
         <div>
           <label
             htmlFor="enroll-program"
-            className="mb-2 block text-sm font-medium text-[#D7DEEA]"
+            className="mb-2 block text-sm font-semibold text-guild-ink"
           >
             Program *
           </label>
@@ -289,7 +290,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
         <div>
           <label
             htmlFor="enroll-experience"
-            className="mb-2 block text-sm font-medium text-[#D7DEEA]"
+            className="mb-2 block text-sm font-semibold text-guild-ink"
           >
             Experience level *
           </label>
@@ -312,7 +313,7 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
         <div>
           <label
             htmlFor="enroll-goal"
-            className="mb-2 block text-sm font-medium text-[#D7DEEA]"
+            className="mb-2 block text-sm font-semibold text-guild-ink"
           >
             What is your main goal or question?
           </label>
@@ -346,36 +347,55 @@ function EnrollmentFormInner({ program: requestedProgram, intent }: EnrollmentFo
             aria-live="polite"
             className={`rounded-xl border p-4 text-sm leading-6 ${
               success
-                ? "border-cyanx/30 bg-cyanx/[0.06] text-[#BFEFF8]"
-                : "border-amber-400/30 bg-amber-400/[0.06] text-amber-200"
+                ? "border-guild-teal/35 bg-guild-teal-soft/50 text-guild-ink"
+                : "border-amber-300 bg-amber-50 text-amber-950"
             }`}
           >
             <p>{status}</p>
           </div>
         )}
 
-        <p className="text-xs leading-5 text-muted">
+        <p className="text-xs leading-5 text-guild-muted">
           By submitting this form, you agree to be contacted about your
           inquiry. Your details will be used to respond to your request. Please
           do not submit passwords or payment information.{" "}
           <Link
             href="/privacy-policy"
-            className="text-cyanx underline underline-offset-4 hover:text-cyanx-soft"
+            className="text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
           >
             Privacy Policy
           </Link>
         </p>
 
-        <p className="border-t border-line pt-4 text-xs leading-5 text-muted">
-          Prefer email? Reach us directly at{" "}
-          <a
-            href={`mailto:${siteConfig.contactEmail}`}
-            className="text-cyanx underline underline-offset-4"
-          >
-            {siteConfig.contactEmail}
-          </a>
-          .
-        </p>
+        <div className="space-y-3 border-t border-guild-rule pt-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-5 text-guild-muted">
+              Prefer a faster answer on WhatsApp?
+            </p>
+            <WhatsAppCta
+              label={`Ask about ${selectedProgram.shortTitle}`}
+              className="btn-secondary px-3.5 py-2 text-xs"
+              programTitle={selectedProgram.title}
+            />
+          </div>
+          <p className="text-xs leading-5 text-guild-muted">
+            Or email admissions at{" "}
+            <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              className="text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
+            >
+              {siteConfig.contactEmail}
+            </a>{" "}
+            or{" "}
+            <a
+              href={`mailto:${siteConfig.secondaryEmail}`}
+              className="text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
+            >
+              {siteConfig.secondaryEmail}
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </form>
   );

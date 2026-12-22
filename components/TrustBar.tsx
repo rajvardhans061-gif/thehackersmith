@@ -1,51 +1,58 @@
-import { FlaskConical, Layers, Map, Target, UserCheck } from "lucide-react";
-
 const trustItems = [
   {
-    icon: Layers,
-    title: "Structured 6-Month Programs",
+    index: "01",
+    title: "24 Weeks · ~168 Hours",
     description:
-      "Every program follows a clear month-by-month path from fundamentals to capstone.",
+      "Clear six-month roadmap averaging ~7 hours weekly (live weekend sessions plus independent labs).",
   },
   {
-    icon: FlaskConical,
-    title: "Practical Learning",
+    index: "02",
+    title: "70% Practical Execution",
     description:
-      "Learn by doing: guided labs, exercises, and real tooling from the first month.",
+      "Hands-on telemetry, PCAP captures, Nmap/Burp labs, SPL/KQL queries, and live code from week one.",
   },
   {
-    icon: Target,
-    title: "Hands-On Projects",
+    index: "03",
+    title: "8 Evidence Reports (Cyber)",
     description:
-      "Build projects and case studies you can show, explain, and defend in interviews.",
+      "Every cybersecurity project produces reproducible queries, logs, screenshots, findings, and limitations.",
   },
   {
-    icon: Map,
-    title: "Career-Focused Curriculum",
+    index: "04",
+    title: "45–60 Min Baseline Check",
     description:
-      "Curriculum designed around the skills employers ask for in entry-level roles.",
+      "Pre-training skills review tunes Months 1–2 pacing to your background before live cohorts ramp.",
   },
   {
-    icon: UserCheck,
-    title: "Instructor-Led Learning",
+    index: "05",
+    title: "Technical Viva & Career Prep",
     description:
-      "Live weekend sessions with instructor feedback, assignments, and assessment.",
+      "Month 6 includes portfolio mapping, resume review, and structured mock interview defense.",
   },
 ];
 
 export default function TrustBar() {
   return (
-    <section aria-label="Why learners choose The Hacker Smith" className="border-b border-line bg-surface">
-      <div className="shell grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-5 lg:py-14">
-        {trustItems.map(({ icon: Icon, title, description }) => (
-          <div key={title}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand/30 bg-brand/10 text-cyanx">
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-[15px] font-semibold leading-6 text-ink">{title}</h2>
-            <p className="mt-2 text-sm leading-6 text-mist">{description}</p>
-          </div>
-        ))}
+    <section
+      aria-label="How The Hacker Smith bootcamps work"
+      className="border-b border-guild-rule bg-guild-ivory"
+    >
+      <div className="shell py-12 lg:py-14">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-guild-rule">
+          {trustItems.map(({ index, title, description }) => (
+            <div key={title} className="lg:px-6 lg:first:pl-0 lg:last:pr-0">
+              <p className="font-mono text-xs font-medium tracking-[0.14em] tabular-nums text-guild-teal">
+                {index}
+              </p>
+              <h2 className="mt-2.5 text-[15px] font-semibold leading-6 text-guild-ink">
+                {title}
+              </h2>
+              <p className="mt-1.5 text-sm leading-6 text-guild-slate">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -7,17 +7,22 @@ import { useCountry } from "@/components/CountryProvider";
 import { countries, type CountryCode } from "@/data/countries";
 
 /**
- * Compact, premium country selector for the navigation bar.
- * One button, small dropdown, keyboard accessible, responsive.
- * The selected country controls pricing displayed across the whole site.
+ * Country selector for the navigation shell (Editorial Guild & Craft).
+ * Keyboard accessible (ArrowUp/ArrowDown/Escape), single-line, responsive.
+ * Controls pricing and WhatsApp currency messaging sitewide.
  */
-export default function CountrySelector({ align = "right" }: { align?: "left" | "right" }) {
+export default function CountrySelector({
+  align = "right",
+  fullWidth = false,
+}: {
+  align?: "left" | "right";
+  fullWidth?: boolean;
+}) {
   const { country, setCountry } = useCountry();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Close on outside click / Escape, and support arrow-key navigation.
   useEffect(() => {
     if (!open) return;
 
@@ -58,7 +63,7 @@ export default function CountrySelector({ align = "right" }: { align?: "left" | 
   const current = countries.find((item) => item.code === country) ?? countries[0];
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className={`relative ${fullWidth ? "w-full" : ""}`}>
       <button
         ref={buttonRef}
         type="button"
@@ -66,12 +71,18 @@ export default function CountrySelector({ align = "right" }: { align?: "left" | 
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Select your country. Current: ${current.name}`}
-        className="flex items-center gap-1.5 rounded-lg border border-line bg-panel px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-brand-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanx"
+        className={`flex min-h-[40px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-guild-rule bg-guild-vellum px-3 py-2 text-xs font-semibold text-guild-ink transition-colors duration-150 hover:border-guild-ink/30 hover:bg-guild-sand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-guild-ivory sm:text-[13px] ${
+          fullWidth ? "min-h-[44px] w-full" : "shrink-0"
+        }`}
       >
-        <Globe className="h-4 w-4 text-cyanx" aria-hidden="true" />
-        <span className="max-w-[9.5rem] truncate">{current.name}</span>
+        <span className="flex items-center gap-2 truncate">
+          <Globe className="h-3.5 w-3.5 shrink-0 text-guild-teal" aria-hidden="true" />
+          <span className="truncate">{current.name}</span>
+        </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-muted transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 shrink-0 text-guild-muted transition-transform duration-150 ${
+            open ? "rotate-180" : ""
+          }`}
           aria-hidden="true"
         />
       </button>
@@ -80,7 +91,7 @@ export default function CountrySelector({ align = "right" }: { align?: "left" | 
         <ul
           role="listbox"
           aria-label="Choose your country"
-          className={`absolute top-[calc(100%+6px)] z-50 w-56 overflow-hidden rounded-xl border border-line bg-base shadow-card-lg ${
+          className={`absolute top-[calc(100%+8px)] z-50 w-56 overflow-hidden rounded-xl border border-guild-rule bg-guild-vellum py-1 shadow-editorial-lg ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
@@ -98,15 +109,17 @@ export default function CountrySelector({ align = "right" }: { align?: "left" | 
                     setOpen(false);
                     buttonRef.current?.focus();
                   }}
-                  className={`flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:bg-panel ${
-                    selected ? "font-semibold text-cyanx" : "text-mist hover:bg-panel hover:text-ink"
+                  className={`flex min-h-[44px] w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors focus-visible:bg-guild-sand/70 focus-visible:outline-none ${
+                    selected
+                      ? "bg-guild-cobalt-soft/45 font-semibold text-guild-cobalt"
+                      : "text-guild-slate hover:bg-guild-sand/50 hover:text-guild-ink"
                   }`}
                 >
                   <span aria-hidden="true" className="text-base leading-none">
                     {item.flag}
                   </span>
-                  <span className="flex-1">{item.name}</span>
-                  {selected && <Check className="h-4 w-4" aria-hidden="true" />}
+                  <span className="flex-1 whitespace-nowrap">{item.name}</span>
+                  {selected && <Check className="h-4 w-4 shrink-0 text-guild-cobalt" aria-hidden="true" />}
                 </button>
               </li>
             );

@@ -1,14 +1,16 @@
 import "server-only";
 
-/** Server-side currency display settings for catalog prices. */
+import { countryPricingConfig, formatPrice, type CountryCode } from "@/data/countries";
+
+/** Server-side regional currency settings for catalog prices. */
 export const commercialConfig = {
+  defaultCountry: "US" as CountryCode,
   currency: "USD",
 } as const;
 
-export function formatProgramPrice(priceUsd: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: commercialConfig.currency,
-    maximumFractionDigits: 0,
-  }).format(priceUsd);
+export function formatProgramPrice(
+  amount: number,
+  country: CountryCode = commercialConfig.defaultCountry
+) {
+  return formatPrice(amount, countryPricingConfig[country].currency);
 }

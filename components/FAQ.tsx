@@ -6,79 +6,79 @@ import { PricingFaqAnswer } from "@/components/PricingDisplay";
 
 const faqs = [
   {
-    question: "Who can enroll?",
+    question: "Who are these bootcamps built for?",
     answer:
-      "Anyone motivated to build a technology career: students, recent graduates, working professionals upgrading their skills, and career changers. Each program page lists who the program fits best.",
+      "Beginners, IT support and network professionals, students, recent graduates, and career switchers across the United States, United Kingdom, and India looking for structured, instructor-led training with real portfolio proof.",
   },
   {
-    question: "Do I need previous IT experience?",
+    question: "What is the weekly time commitment and schedule?",
     answer:
-      "No. Every program starts with foundations in Month 1. Basic computer literacy is enough — the fundamentals of networking, programming, or operating systems are taught as part of the program.",
+      "Programs span 6 months (24 weeks) alongside live weekend instructor-led sessions. For our SOC Analyst & Cyber Defense and Ethical Hacking & Penetration Testing bootcamps, expect approximately 7 hours per week (~168 total hours): 3 hours live technical teaching, 1 hour guided lab, 2 hours independent lab practice, and 1 hour weekly assignment/revision.",
   },
   {
-    question: "How long are the programs?",
+    question: "What is the 45–60 minute pre-training baseline assessment?",
     answer:
-      "Each flagship program runs for six months, with live weekend sessions plus structured labs, assignments, and projects between sessions.",
+      "Before confirming cohort pacing for SOC Analyst or Ethical Hacking learners, we conduct a 45–60 minute practical discussion covering Networking, Linux, Windows, scripting or SIEM familiarity, availability, and target job roles. This prevents unnecessary repetition and helps tailor Months 1 and 2 while keeping six-month objectives intact.",
   },
   {
-    question: "What is included in the program price?",
+    question: "Do I need prior cybersecurity or coding experience?",
+    answer:
+      "No prior cybersecurity role or programming background is required. Basic computer literacy (and basic IT/networking comfort for SOC Analyst) is helpful, and Month 1 starts with networking, Linux/Windows, or Python fundamentals from first principles.",
+  },
+  {
+    question: "What is the program tuition for USA, UK, and India?",
     answer: "",
   },
   {
-    question: "Are practical labs included?",
+    question: "Are downloadable syllabus brochures available?",
     answer:
-      "Yes. Labs are a core part of every program: SOC monitoring labs with Splunk and Microsoft Sentinel, authorized security testing labs with Kali Linux and Burp Suite, and data labs with Python, SQL, and Power BI.",
+      "Yes. Downloadable PDF brochures and print views are live for all three bootcamps: SOC Analyst & Cyber Defense Bootcamp (12-page 24-week syllabus), Ethical Hacking & Penetration Testing Bootcamp (12-page 24-week syllabus), and Data Science & AI Career Bootcamp (4-page verified 6-month roadmap).",
   },
   {
-    question: "Will I work on real-world projects?",
+    question: "Are third-party software subscriptions, cloud bills, or certification exam vouchers included?",
     answer:
-      "Yes. Each program includes guided projects and real-world case studies in Month 5, and finishes with a capstone project you can present in your portfolio and defend in interviews.",
+      "No by default. Tool access depends on available lab environments, licensing, and cloud costs. Paid software subscriptions, cloud infrastructure charges, and external certification exam fees are separate unless explicitly agreed in writing. Practical labs run in authorized environments and supplied datasets.",
   },
   {
-    question: "Is the program suitable for career changers?",
+    question: "Do you guarantee a job or placement after finishing?",
     answer:
-      "Yes. The structured month-by-month path exists precisely for people moving into technology from another field. Career preparation in the final month focuses on positioning your new skills for entry-level roles.",
+      "No. Every bootcamp is a structured skills-development program (~70% practical execution, 8 portfolio projects on cybersecurity tracks, capstone defense, resume/LinkedIn review, and mock interviews). We never promise employment, job placement, interview clearance, or salary outcomes.",
   },
   {
-    question: "What happens after completing the program?",
+    question: "How do enrollment, written agreements, and refunds work?",
     answer:
-      "You finish with a capstone project, a portfolio, and interview preparation. You keep your project work and lab experience, and you can stay connected for guidance on your next steps.",
-  },
-  {
-    question: "How can I book a consultation?",
-    answer:
-      "Use the \u201cBook a Free Consultation\u201d button anywhere on this site. It opens a short form — tell us your background and goals, and we will get back to you with guidance on choosing the right program.",
-  },
-  {
-    question: "What is the refund policy?",
-    answer:
-      `Our refund terms are being finalized and will be published before payment is collected. Until then, please contact us at ${siteConfig.contactEmail} with any questions — we will confirm the current terms in writing before you enroll.`,
+      `Submitting an inquiry or booking a consultation on this site collects no payment and reserves no automatic seat. Before any tuition is collected, you receive exact batch dates, session counts, rescheduling rules, and refund terms in writing. Questions? Email ${siteConfig.contactEmail} or ${siteConfig.secondaryEmail}.`,
   },
 ];
 
 export default function FAQ() {
   return (
-    <section id="faq" className="section border-t border-line bg-surface">
+    <section
+      id="faq"
+      className="section border-t border-guild-rule bg-guild-ivory"
+    >
       <div className="shell mx-auto max-w-4xl">
         <div className="text-center">
           <p className="section-label">Frequently Asked Questions</p>
-          <h2 className="heading-lg mt-4">Everything you need to know before enrolling</h2>
+          <h2 className="heading-lg mt-3">
+            Straight answers before you apply
+          </h2>
         </div>
 
-        <div className="mt-10 divide-y divide-line rounded-2xl border border-line bg-panel px-5 sm:px-7">
+        <div className="mt-10 divide-y divide-guild-rule rounded-xl border border-guild-rule bg-guild-vellum px-5 shadow-editorial sm:px-8">
           {faqs.map(({ question, answer }) => (
             <details key={question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[15px] font-medium text-ink marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyanx [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[15px] font-semibold text-guild-ink marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-cobalt [&::-webkit-details-marker]:hidden">
                 <span>{question}</span>
                 <span
                   aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line text-lg leading-none text-cyanx transition-transform duration-150 group-open:rotate-45"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-guild-rule font-mono text-base leading-none text-guild-cobalt transition-transform duration-150 group-open:rotate-45"
                 >
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-sm leading-7 text-mist">
-                {question === "What is included in the program price?" ? (
+              <p className="mt-3 text-sm leading-7 text-guild-slate">
+                {question === "What is the program tuition for USA, UK, and India?" ? (
                   <PricingFaqAnswer />
                 ) : (
                   answer
@@ -88,23 +88,30 @@ export default function FAQ() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col items-center gap-4">
-          <p className="text-center text-sm font-medium text-ink">
-            Still Have Questions? Chat With Us
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <p className="text-center text-sm font-semibold text-guild-ink">
+            Want to talk through your starting point with our admissions team?
           </p>
           <WhatsAppCta
-            label="Chat With Us on WhatsApp"
-            className="btn-primary inline-flex items-center gap-2"
+            label="Chat on WhatsApp"
+            className="btn-primary"
           />
-          <p className="text-center text-sm text-mist">
-            Still deciding?{" "}
+          <p className="text-center text-sm text-guild-slate">
+            Or{" "}
             <Link
               href="/enroll?intent=consultation"
-              className="font-medium text-cyanx underline underline-offset-4 hover:text-cyanx-soft"
+              className="font-semibold text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
             >
-              Book a free consultation
+              book a free consultation
             </Link>{" "}
-            and we will help you choose.
+            or email{" "}
+            <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              className="font-semibold text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
+            >
+              {siteConfig.contactEmail}
+            </a>
+            .
           </p>
         </div>
       </div>

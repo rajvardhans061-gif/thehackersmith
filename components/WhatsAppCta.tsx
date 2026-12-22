@@ -30,16 +30,11 @@ export default function WhatsAppCta({
 
   if (programTitle) {
     const pricing = countryPricingConfig[country];
-    const priceText =
-      pricing.introductoryPrice != null
-        ? `the displayed price is ${formatPrice(
-            pricing.introductoryPrice,
-            pricing.currency
-          )}`
-        : "please share the current India pricing";
+    const offerPrice = formatPrice(pricing.introductoryPrice, pricing.currency);
+    const regularPrice = formatPrice(pricing.regularPrice, pricing.currency);
     message =
       `Hello The Hacker Smith, I am interested in the ${programTitle}. ` +
-      `Selected country: ${getCountryName(country)}; ${priceText}. ` +
+      `Selected market: ${getCountryName(country)} (${pricing.currency}); Current Batch Offer is ${offerPrice} (regular ${regularPrice}). ` +
       "Please share the curriculum, enrollment details, and next steps.";
   }
 

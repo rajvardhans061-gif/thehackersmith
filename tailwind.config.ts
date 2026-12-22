@@ -8,50 +8,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "#050810",
-        surface: "#0A0F1C",
-        panel: "#0D1424",
-        raised: "#111A2E",
-        line: "rgba(148, 163, 184, 0.14)",
-        brand: {
-          DEFAULT: "#2E6BFF",
-          bright: "#5B8CFF",
-          deep: "#1E4FD6",
+        // Editorial Guild & Craft design tokens
+        guild: {
+          ivory: "#F7F6F2",
+          vellum: "#FFFFFF",
+          sand: "#ECEAE3",
+          ink: "#0B1324",
+          "ink-soft": "#162036",
+          slate: "#3E4A5E",
+          muted: "#647084",
+          cobalt: "#1D4ED8",
+          "cobalt-hover": "#1E40AF",
+          "cobalt-soft": "#DBEAFE",
+          teal: "#0F766E",
+          "teal-bright": "#2DD4BF",
+          "teal-soft": "#CCFBF1",
+          rule: "rgba(11, 19, 36, 0.11)",
+          "rule-dark": "rgba(247, 246, 242, 0.14)",
         },
-        cyanx: {
-          DEFAULT: "#22D3EE",
-          soft: "#7DE4F7",
-        },
-        ink: "#F2F5FA",
-        mist: "#9AA7BD",
-        muted: "#66748F",
-        success: "#34D399",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        sans: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
+        mono: ["var(--font-ibm-plex-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        shell: "1180px",
+        shell: "1200px",
       },
       boxShadow: {
-        card: "0 16px 40px rgba(2, 6, 18, 0.5)",
-        "card-lg": "0 24px 64px rgba(2, 6, 18, 0.6)",
-        cta: "0 8px 24px rgba(46, 107, 255, 0.28)",
-      },
-      keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "float-slow": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
-      },
-      animation: {
-        "fade-up": "fade-up 0.6s ease-out both",
-        "float-slow": "float-slow 8s ease-in-out infinite",
+        editorial: "0 1px 2px rgba(11, 19, 36, 0.05), 0 12px 32px rgba(11, 19, 36, 0.08)",
+        "editorial-lg": "0 4px 12px rgba(11, 19, 36, 0.06), 0 24px 48px rgba(11, 19, 36, 0.12)",
       },
     },
   },

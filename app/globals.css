@@ -3,89 +3,143 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #050810;
-  --bg-surface: #0a0f1c;
-  --bg-panel: #0d1424;
-  --bg-raised: #111a2e;
-  --brand-blue: #2e6bff;
-  --brand-blue-bright: #5b8cff;
-  --accent-cyan: #22d3ee;
-  --text-primary: #f2f5fa;
-  --text-secondary: #9aa7bd;
-  --text-muted: #66748f;
+  --font-fraunces: "Fraunces";
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-ibm-plex-mono: "IBM Plex Mono";
+
+  --guild-ivory: #f7f6f2;
+  --guild-vellum: #ffffff;
+  --guild-sand: #eceae3;
+  --guild-ink: #0b1324;
+  --guild-ink-soft: #162036;
+  --guild-slate: #3e4a5e;
+  --guild-muted: #647084;
+  --guild-cobalt: #1d4ed8;
+  --guild-cobalt-hover: #1e40af;
+  --guild-teal: #0f766e;
+  --guild-rule: rgba(11, 19, 36, 0.11);
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--bg-primary); color: var(--text-primary); overflow-x: hidden; }
-::selection { background: rgba(46, 107, 255, 0.4); color: var(--text-primary); }
+html {
+  scroll-behavior: smooth;
+}
 
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: #1a2540; border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: #24335a; }
+body {
+  background: var(--guild-ivory);
+  color: var(--guild-ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(29, 78, 216, 0.16);
+  color: var(--guild-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--guild-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c5ba;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a397;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer components {
-  .section { @apply relative py-20 md:py-24; }
-  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8; }
+  .section {
+    @apply relative py-16 md:py-24;
+  }
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-medium text-cyanx;
-  }
   .section-label {
-    @apply text-sm font-semibold uppercase tracking-[0.16em] text-cyanx;
+    @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-guild-teal;
   }
+  .section-label-dark {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-guild-teal-bright;
+  }
+
   .heading-xl {
-    @apply text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl;
+    @apply font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.4rem];
+    text-wrap: balance;
   }
   .heading-lg {
-    @apply text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl;
+    @apply font-display text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-guild-ink sm:text-[2.35rem];
+    text-wrap: balance;
   }
-  .body-text { @apply text-base leading-relaxed text-mist md:text-lg; }
+  .body-text {
+    @apply text-base leading-7 text-guild-slate md:text-[17px];
+  }
 
+  .guild-cta-primary,
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand to-brand-deep px-6 py-3.5 text-sm font-semibold text-white shadow-cta transition-all duration-150 hover:from-brand-bright hover:to-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx focus-visible:ring-offset-2 focus-visible:ring-offset-base active:scale-[0.98];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-guild-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-guild-cobalt-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-guild-ivory active:scale-[0.99];
   }
+
+  .guild-cta-secondary,
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-brand-bright/50 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanx focus-visible:ring-offset-2 focus-visible:ring-offset-base active:scale-[0.98];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-guild-rule bg-guild-vellum px-5 py-3 text-sm font-semibold text-guild-ink transition-colors duration-150 hover:border-guild-ink/30 hover:bg-guild-sand/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-guild-ivory active:scale-[0.99];
+  }
+
+  .btn-secondary-dark {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-guild-ivory/25 bg-guild-ivory/[0.06] px-5 py-3 text-sm font-semibold text-guild-ivory transition-colors duration-150 hover:border-guild-ivory/50 hover:bg-guild-ivory/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guild-teal-bright focus-visible:ring-offset-2 focus-visible:ring-offset-guild-ink active:scale-[0.99];
   }
 
   .card {
-    @apply rounded-2xl border border-line bg-panel shadow-card transition-colors duration-200;
+    @apply rounded-xl border border-guild-rule bg-guild-vellum shadow-editorial transition-colors duration-200;
   }
   .card-hover {
-    @apply hover:border-brand/50 hover:shadow-card-lg;
-  }
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-mist;
+    @apply hover:border-guild-ink/25 hover:shadow-editorial-lg;
   }
 
   .price-strike {
-    @apply text-base font-medium text-muted line-through decoration-red-400/70 decoration-2;
+    @apply font-mono text-sm font-medium tabular-nums text-guild-muted line-through decoration-guild-muted/70 decoration-1;
   }
   .price-intro {
-    @apply text-3xl font-bold tabular-nums text-white;
+    @apply font-mono text-3xl font-semibold tabular-nums text-guild-ink;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-brand-bright via-cyanx to-cyanx bg-clip-text text-transparent;
+@page {
+  size: letter;
+  margin: 12mm 13mm 15mm 13mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0b1324 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  .bg-hero-glow {
-    background:
-      radial-gradient(60% 45% at 20% 0%, rgba(46, 107, 255, 0.14) 0%, transparent 100%),
-      radial-gradient(45% 40% at 85% 10%, rgba(34, 211, 238, 0.08) 0%, transparent 100%);
-  }
-  .bg-grid-faint {
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+
+  header,
+  footer,
+  [aria-label="Quick actions"],
+  #ths-assistant-dialog,
+  button[aria-controls="ths-assistant-dialog"],
+  a[aria-label="Chat with The Hacker Smith on WhatsApp"],
+  .no-print {
+    display: none !important;
   }
 }

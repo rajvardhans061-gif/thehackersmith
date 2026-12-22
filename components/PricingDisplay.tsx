@@ -8,26 +8,19 @@ import {
 } from "@/data/countries";
 
 /**
- * Country-aware pricing display components.
+ * Country-aware pricing display components (Editorial Guild & Craft).
  *
  * Every price on the website renders through one of these components so
  * pricing is always consistent between pages and always follows the
- * country selected in the navigation. India shows an honest
- * "pricing being finalized" notice until the administrator configures
- * approved INR amounts in data/countries.ts — USD is never auto-converted.
+ * selected regional market (US USD, GB GBP, IN INR) without auto-conversion.
  */
-
-const INDIA_NOTICE =
-  "India pricing is being finalized. Contact admissions for current INR pricing.";
 
 export function PriceIntro({ className }: { className?: string }) {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
   return (
     <span className={className}>
-      {pricing.introductoryPrice != null
-        ? formatPrice(pricing.introductoryPrice, pricing.currency)
-        : "Contact Us"}
+      {formatPrice(pricing.introductoryPrice, pricing.currency)}
     </span>
   );
 }
@@ -37,77 +30,93 @@ export function PriceRegular({ className }: { className?: string }) {
   const pricing = getCountryPricing(country);
   return (
     <span className={className}>
-      {pricing.regularPrice != null
-        ? formatPrice(pricing.regularPrice, pricing.currency)
-        : "Contact Us"}
+      {formatPrice(pricing.regularPrice, pricing.currency)}
     </span>
   );
 }
 
-/** Card-style pricing box used on program cards. */
+/** Hero eyebrow promo line that stays accurate for US ($500), UK (£500), and India (₹10,000). */
+export function HeroPromoLine() {
+  const { country } = useCountry();
+  const pricing = getCountryPricing(country);
+  const offer = formatPrice(pricing.introductoryPrice, pricing.currency);
+  const regular = formatPrice(pricing.regularPrice, pricing.currency);
+  const savings = formatPrice(pricing.savings, pricing.currency);
+
+  return (
+    <>
+      Current Batch Offer · {offer} (Regular {regular} · Save {savings})
+    </>
+  );
+}
+
+/** Card-style pricing block used on program cards (light ivory/vellum surface). */
 export function PricingCardBox() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
 
-  if (pricing.introductoryPrice == null) {
-    return (
-      <div className="mt-6 rounded-xl border border-line bg-surface p-4">
-        <p className="text-base font-bold text-ink">India pricing</p>
-        <p className="mt-1 text-xs leading-5 text-muted">{INDIA_NOTICE}</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="mt-6 rounded-xl border border-line bg-surface p-4">
-      <div className="flex items-baseline gap-3">
-        <p className="price-intro">
+    <div className="mt-6 border-t border-guild-rule pt-5">
+      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-guild-teal">
+        Current Batch Offer · {pricing.marketLabel}
+      </p>
+      <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <p className="font-mono text-2xl font-semibold tabular-nums text-guild-ink sm:text-3xl">
           {formatPrice(pricing.introductoryPrice, pricing.currency)}
         </p>
         <p className="price-strike">
-          {formatPrice(pricing.regularPrice ?? 0, pricing.currency)}
+          {formatPrice(pricing.regularPrice, pricing.currency)}
         </p>
-        <span className="rounded-md bg-cyanx px-2 py-0.5 text-[11px] font-bold text-slate-950">
-          SAVE {formatPrice(pricing.savings ?? 0, pricing.currency)}
+        <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-guild-teal">
+          Save {formatPrice(pricing.savings, pricing.currency)}
         </span>
       </div>
-      <p className="mt-1.5 text-xs text-muted">
-        Introductory price · {pricing.currency} · Payment details confirmed
-        before enrollment
+      <p className="mt-1.5 text-xs text-guild-slate">
+        Regular {formatPrice(pricing.regularPrice, pricing.currency)} ·{" "}
+        {pricing.currency} · Confirmed in writing before enrollment
       </p>
     </div>
   );
 }
 
-/** Large pricing block used in program detail hero cards. */
-export function PricingDetailBlock() {
+/** Pricing block used in program detail hero cards (supports dark ink or light vellum surface). */
+export function PricingDetailBlock({ tone = "light" }: { tone?: "light" | "dark" }) {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
-
-  if (pricing.introductoryPrice == null) {
-    return (
-      <>
-        <p className="mt-4 text-2xl font-bold text-ink">India pricing</p>
-        <p className="mt-2 rounded-lg border border-cyanx/25 bg-cyanx/[0.07] px-3 py-2 text-sm font-medium text-[#BFEFF8]">
-          {INDIA_NOTICE}
-        </p>
-      </>
-    );
-  }
+  const isDark = tone === "dark";
 
   return (
     <>
-      <div className="mt-4 flex items-baseline gap-3">
-        <p className="text-4xl font-bold tabular-nums text-white">
+      <p
+        className={`mt-2 font-mono text-[11px] uppercase tracking-[0.12em] ${
+          isDark ? "text-guild-ivory/70" : "text-guild-slate"
+        }`}
+      >
+        Current Batch Offer · {pricing.marketLabel} ({pricing.currency})
+      </p>
+      <div className="mt-3 flex flex-wrap items-baseline gap-3">
+        <p
+          className={`font-mono text-4xl font-semibold tabular-nums ${
+            isDark ? "text-guild-ivory" : "text-guild-ink"
+          }`}
+        >
           {formatPrice(pricing.introductoryPrice, pricing.currency)}
         </p>
-        <p className="price-strike">
-          {formatPrice(pricing.regularPrice ?? 0, pricing.currency)}
+        <p
+          className={`font-mono text-base font-medium tabular-nums line-through ${
+            isDark ? "text-guild-ivory/55" : "text-guild-slate/70"
+          }`}
+        >
+          {formatPrice(pricing.regularPrice, pricing.currency)}
         </p>
       </div>
-      <p className="mt-2 rounded-lg border border-cyanx/25 bg-cyanx/[0.07] px-3 py-2 text-sm font-medium text-[#BFEFF8]">
-        Save {formatPrice(pricing.savings ?? 0, pricing.currency)} with
-        introductory pricing
+      <p
+        className={`mt-3 font-mono text-xs font-medium tracking-[0.06em] ${
+          isDark ? "text-guild-teal-bright" : "text-guild-teal"
+        }`}
+      >
+        SAVE {formatPrice(pricing.savings, pricing.currency)} WITH CURRENT BATCH OFFER ·{" "}
+        {pricing.currency}
       </p>
     </>
   );
@@ -118,45 +127,36 @@ export function PricingBigBlock() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
 
-  if (pricing.introductoryPrice == null) {
-    return (
-      <>
-        <p className="text-3xl font-bold text-white">India pricing</p>
-        <p className="mt-3 text-sm text-mist">{INDIA_NOTICE}</p>
-      </>
-    );
-  }
-
   return (
     <>
+      <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-guild-teal">
+        Current Batch Offer · {pricing.marketLabel}
+      </p>
       <div className="flex flex-wrap items-baseline justify-center gap-4">
-        <p className="text-5xl font-bold tabular-nums text-white">
+        <p className="font-mono text-5xl font-semibold tabular-nums text-guild-ink">
           {formatPrice(pricing.introductoryPrice, pricing.currency)}
         </p>
         <p className="price-strike !text-lg">
-          {formatPrice(pricing.regularPrice ?? 0, pricing.currency)}
+          {formatPrice(pricing.regularPrice, pricing.currency)}
         </p>
-        <span className="rounded-lg bg-cyanx px-3 py-1.5 text-sm font-bold text-slate-950">
-          SAVE {formatPrice(pricing.savings ?? 0, pricing.currency)}
+        <span className="font-mono text-sm font-semibold uppercase tracking-[0.08em] text-guild-teal">
+          Save {formatPrice(pricing.savings, pricing.currency)}
         </span>
       </div>
-      <p className="mt-3 text-sm text-mist">
-        Introductory price · {pricing.currency}
+      <p className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-guild-slate">
+        Regular tuition {formatPrice(pricing.regularPrice, pricing.currency)} · {pricing.currency}
       </p>
     </>
   );
 }
 
-/** Inline label: "Enroll Now — $999" / "Enroll Now". */
+/** Inline label: "Enroll Now — ₹39,999" / "Enroll Now — $999" / "Enroll Now — £999". */
 export function EnrollCtaLabel({ prefix = "Enroll Now" }: { prefix?: string }) {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
   return (
     <>
-      {prefix}
-      {pricing.introductoryPrice != null
-        ? ` — ${formatPrice(pricing.introductoryPrice, pricing.currency)}`
-        : ""}
+      {prefix} — {formatPrice(pricing.introductoryPrice, pricing.currency)}
     </>
   );
 }
@@ -167,27 +167,21 @@ export function PriceAfterDuration({ duration = "6 Months" }: { duration?: strin
   const pricing = getCountryPricing(country);
   return (
     <>
-      {duration}
-      {pricing.introductoryPrice != null
-        ? ` · ${formatPrice(pricing.introductoryPrice, pricing.currency)}`
-        : " · Contact for pricing"}
+      {duration} · {formatPrice(pricing.introductoryPrice, pricing.currency)}
     </>
   );
 }
 
-/** Programs overview line: "All programs: $1,499 regular · $999 introductory · save $500". */
+/** Programs overview line: "All programs: Regular ₹49,999 · Current Batch Offer ₹39,999 · Save ₹10,000". */
 export function PricingSummaryLine() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
 
-  if (pricing.introductoryPrice == null) {
-    return <>All programs run six months. {INDIA_NOTICE}</>;
-  }
   return (
     <>
-      All programs: {formatPrice(pricing.regularPrice ?? 0, pricing.currency)}{" "}
-      regular · {formatPrice(pricing.introductoryPrice, pricing.currency)}{" "}
-      introductory · save {formatPrice(pricing.savings ?? 0, pricing.currency)}
+      All programs: Regular {formatPrice(pricing.regularPrice, pricing.currency)} ·{" "}
+      Current Batch Offer {formatPrice(pricing.introductoryPrice, pricing.currency)} ·{" "}
+      Save {formatPrice(pricing.savings, pricing.currency)}
     </>
   );
 }
@@ -197,13 +191,10 @@ export function HeroPricingLine() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
 
-  if (pricing.introductoryPrice == null) {
-    return <>India pricing being finalized · Contact admissions</>;
-  }
   return (
     <>
-      Regular price {formatPrice(pricing.regularPrice ?? 0, pricing.currency)} ·
-      Save {formatPrice(pricing.savings ?? 0, pricing.currency)} today
+      Regular {formatPrice(pricing.regularPrice, pricing.currency)} ·{" "}
+      Save {formatPrice(pricing.savings, pricing.currency)} ({pricing.currency})
     </>
   );
 }
@@ -213,19 +204,15 @@ export function PricingFaqAnswer() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
 
-  if (pricing.introductoryPrice == null) {
-    return (
-      <>India-specific pricing is being finalized. Please contact admissions for current INR pricing — all three flagship programs share the same price.</>
-    );
-  }
   return (
     <>
-      The regular price is{" "}
-      {formatPrice(pricing.regularPrice ?? 0, pricing.currency)}. The current
-      introductory price is{" "}
+      For {pricing.marketLabel}, the regular program tuition is{" "}
+      {formatPrice(pricing.regularPrice, pricing.currency)}. Under our Current
+      Batch Offer, enrollment is{" "}
       {formatPrice(pricing.introductoryPrice, pricing.currency)} — a saving of{" "}
-      {formatPrice(pricing.savings ?? 0, pricing.currency)}. All three flagship
-      programs share the same price.
+      {formatPrice(pricing.savings, pricing.currency)} (all three six-month
+      flagship programs share the same market tuition: ₹39,999 in India, $999 in
+      the USA, and £999 in the UK).
     </>
   );
 }
@@ -235,29 +222,25 @@ export function FinalCtaPromo({ cohortLabel }: { cohortLabel?: string }) {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
 
-  if (pricing.introductoryPrice == null) {
-    return <>India pricing is being finalized — contact admissions for current INR pricing.</>;
-  }
   return (
     <>
       Enroll at {formatPrice(pricing.introductoryPrice, pricing.currency)}{" "}
-      instead of {formatPrice(pricing.regularPrice ?? 0, pricing.currency)} and
-      save {formatPrice(pricing.savings ?? 0, pricing.currency)}
+      instead of {formatPrice(pricing.regularPrice, pricing.currency)} and
+      save {formatPrice(pricing.savings, pricing.currency)} ({pricing.currency})
       {cohortLabel ? ` · ${cohortLabel}` : "."}
     </>
   );
 }
 
-/** Footer line: "All programs: 6 months · $999 introductory". */
+/** Footer line: "All programs: 6 months · ₹39,999 Current Batch Offer". */
 export function FooterPricingLine() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
   return (
     <>
       All programs: 6 months ·{" "}
-      {pricing.introductoryPrice != null
-        ? `${formatPrice(pricing.introductoryPrice, pricing.currency)} introductory`
-        : "India pricing on request"}
+      {formatPrice(pricing.introductoryPrice, pricing.currency)} Current Batch
+      Offer
     </>
   );
 }
@@ -266,14 +249,12 @@ export function FooterPricingLine() {
 export function EnrollIntroLine() {
   const { country } = useCountry();
   const pricing = getCountryPricing(country);
-  if (pricing.introductoryPrice == null) {
-    return <>All programs run six months. {INDIA_NOTICE}</>;
-  }
   return (
     <>
-      All three programs: 6 months ·{" "}
-      {formatPrice(pricing.introductoryPrice, pricing.currency)} introductory
-      (regular {formatPrice(pricing.regularPrice ?? 0, pricing.currency)}).
+      All three programs: 6 months · Current Batch Offer{" "}
+      {formatPrice(pricing.introductoryPrice, pricing.currency)} (Regular{" "}
+      {formatPrice(pricing.regularPrice, pricing.currency)} · Save{" "}
+      {formatPrice(pricing.savings, pricing.currency)} · {pricing.currency}).
     </>
   );
 }

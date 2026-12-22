@@ -1,9 +1,13 @@
+
+const path = require("path");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
+  outputFileTracingRoot: path.resolve(__dirname),
+
   async redirects() {
     return [
-      // Legacy program URLs from the pre-relaunch site (formerly indexed).
-      // Each maps to the current flagship program covering the same subject.
       {
         source: "/programs/cybersecurity",
         destination: "/programs/soc-analyst",
@@ -23,6 +27,25 @@ const nextConfig = {
         source: "/programs/data-science-ai-career-accelerator",
         destination: "/programs/data-science-ai",
         permanent: true,
+      },
+    ];
+  },
+
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
       },
     ];
   },

@@ -2,15 +2,13 @@
  * Central country pricing configuration.
  *
  * Every price displayed on the website (homepage, program cards, program
- * detail pages, enrollment forms, checkout summaries, footers) must read
- * from this file. Never hard-code a price in a component.
+ * detail pages, enrollment forms, checkout summaries, footers) reads
+ * from this file. Never hard-code or auto-convert prices across markets.
  *
- * HOW TO EDIT:
- * - United States / United Kingdom: USD pricing is approved and published.
- * - India: INR pricing is ADMIN-CONFIGURABLE. Until the approved INR
- *   amounts are set below (introductoryPrice / regularPrice), India
- *   visitors are shown an honest "pricing being finalized" notice —
- *   the $999 USD price is NEVER auto-converted to INR.
+ * Approved fixed market-specific Current Batch Offer tuition:
+ * - United States (US / USD): Regular $1,499 -> Offer $999 (Save $500)
+ * - United Kingdom (GB / GBP): Regular £1,499 -> Offer £999 (Save £500)
+ * - India (IN / INR): Regular ₹49,999 -> Offer ₹39,999 (Save ₹10,000)
  */
 
 export type CountryCode = "US" | "GB" | "IN";
@@ -27,22 +25,22 @@ export const countries: CountryOption[] = [
   { code: "IN", name: "India", flag: "\u{1F1EE}\u{1F1F3}" },
 ];
 
-export type CurrencyCode = "USD" | "INR";
+export type CurrencyCode = "USD" | "GBP" | "INR";
 
 export interface CountryPricing {
   currency: CurrencyCode;
-  regularPrice: number | null;
-  introductoryPrice: number | null;
-  savings: number | null;
-  /** True when prices are intentionally shown in USD for this country. */
-  pricedInUsd: boolean;
-  /** True while pricing is awaiting administrator configuration. */
+  regularPrice: number;
+  introductoryPrice: number;
+  savings: number;
+  /** Regional market label for clarity in UI and JSON-LD. */
+  marketLabel: string;
+  /** Kept for compatibility checks; always false once regional pricing is configured. */
   awaitingConfiguration: boolean;
 }
 
 /**
- * Per-country price table. All three flagship programs share the same
- * price within a country (product requirement).
+ * Per-country fixed price table. All three flagship 6-month programs share
+ * the same tuition within each market.
  */
 export const countryPricingConfig: Record<CountryCode, CountryPricing> = {
   US: {
@@ -50,26 +48,24 @@ export const countryPricingConfig: Record<CountryCode, CountryPricing> = {
     regularPrice: 1499,
     introductoryPrice: 999,
     savings: 500,
-    pricedInUsd: true,
+    marketLabel: "United States",
     awaitingConfiguration: false,
   },
   GB: {
-    currency: "USD",
+    currency: "GBP",
     regularPrice: 1499,
     introductoryPrice: 999,
     savings: 500,
-    pricedInUsd: true,
+    marketLabel: "United Kingdom",
     awaitingConfiguration: false,
   },
   IN: {
     currency: "INR",
-    // ADMIN-CONFIGURABLE: set the approved INR amounts here, e.g. 39999.
-    // While null, India shows an honest "being finalized" notice.
-    regularPrice: null,
-    introductoryPrice: null,
-    savings: null,
-    pricedInUsd: false,
-    awaitingConfiguration: true,
+    regularPrice: 49999,
+    introductoryPrice: 39999,
+    savings: 10000,
+    marketLabel: "India",
+    awaitingConfiguration: false,
   },
 };
 
@@ -84,11 +80,13 @@ export function getCountryPricing(code: CountryCode): CountryPricing {
 }
 
 export function hasPublishedPricing(code: CountryCode): boolean {
-  return countryPricingConfig[code].introductoryPrice != null;
+  return countryPricingConfig[code].introductoryPrice > 0;
 }
 
 export function formatPrice(amount: number, currency: CurrencyCode): string {
-  return new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
+  const locale =
+    currency === "INR" ? "en-IN" : currency === "GBP" ? "en-GB" : "en-US";
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
