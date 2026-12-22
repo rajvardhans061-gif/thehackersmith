@@ -1,10 +1,15 @@
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ExternalLink, MapPin } from "lucide-react";
 
 import BrandLogo from "@/components/BrandLogo";
 import { siteConfig } from "@/data/site-config";
 
-export default function Founder() {
+type FounderProps = {
+  showFullProfileLink?: boolean;
+};
+
+export default function Founder({ showFullProfileLink = true }: FounderProps) {
   const { founder } = siteConfig;
 
   return (
@@ -49,9 +54,24 @@ export default function Founder() {
                 <p className="mt-1 text-sm font-medium text-guild-teal">
                   {founder.role}
                 </p>
-                <p className="mt-3 border-t border-guild-rule pt-3 font-mono text-xs text-guild-slate">
-                  The Hacker Smith · Practical technology education
+                <p className="mt-2 text-xs leading-5 text-guild-slate">
+                  {founder.title}
                 </p>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-guild-rule pt-3 text-xs text-guild-slate">
+                  <span className="inline-flex items-center gap-1.5 font-mono">
+                    <MapPin className="h-3.5 w-3.5 text-guild-teal" aria-hidden="true" />
+                    {founder.location}
+                  </span>
+                  <a
+                    href={founder.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-guild-cobalt underline underline-offset-4 hover:text-guild-cobalt-hover"
+                  >
+                    <span>LinkedIn</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -63,6 +83,20 @@ export default function Founder() {
               Taught by a practitioner, built for learners.
             </h2>
             <p className="body-text mt-5">{founder.bio}</p>
+
+            {/* Restrained verified teaching reach */}
+            <dl className="mt-7 grid gap-5 border-y border-guild-rule py-5 sm:grid-cols-3">
+              {founder.selectedHighlights.map((item) => (
+                <div key={item.value}>
+                  <dt className="font-display text-2xl font-semibold tracking-[-0.02em] tabular-nums text-guild-ink">
+                    {item.value}
+                  </dt>
+                  <dd className="mt-1 text-xs leading-5 text-guild-slate">
+                    {item.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="mt-7 space-y-3">
               {founder.philosophy.map((item) => (
@@ -89,6 +123,21 @@ export default function Founder() {
                 — {founder.name}, {founder.role}
               </footer>
             </blockquote>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <p className="max-w-xl text-xs leading-5 text-guild-slate">
+                {founder.experienceDistinction}
+              </p>
+              {showFullProfileLink && (
+                <Link
+                  href="/about#experience"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-guild-cobalt hover:text-guild-cobalt-hover"
+                >
+                  <span>Full instructor profile</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </div>

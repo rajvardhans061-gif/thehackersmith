@@ -1,6 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Mail, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  BriefcaseBusiness,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 
 import Founder from "@/components/Founder";
 import { programs } from "@/data/programs";
@@ -43,7 +50,155 @@ export default function AboutPage() {
       </section>
 
       {/* Founder & instructor */}
-      <Founder />
+      <Founder showFullProfileLink={false} />
+
+      {/* Teaching & training experience */}
+      <section
+        id="experience"
+        className="scroll-mt-20 section border-t border-guild-rule bg-guild-ivory"
+      >
+        <div className="shell">
+          <div className="grid gap-6 border-b border-guild-rule pb-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <div>
+              <p className="section-label">Instructor Background</p>
+              <h2 className="heading-lg mt-3">
+                Teaching &amp; training experience.
+              </h2>
+            </div>
+            <p className="body-text lg:pb-1">
+              Over 3 years of documented instructional work across institutional
+              initiatives, university programs, and remote cohorts. Listing an
+              organization reflects past or current training roles only—not an
+              endorsement or formal partnership with The Hacker Smith.
+            </p>
+          </div>
+
+          <ol className="mt-10 divide-y divide-guild-rule rounded-xl border border-guild-rule bg-guild-vellum shadow-editorial">
+            {siteConfig.founder.experience.map((item) => (
+              <li
+                key={`${item.organization}-${item.period}`}
+                className="grid gap-4 p-6 md:grid-cols-[0.38fr_0.62fr] md:gap-8 md:p-7"
+              >
+                <div>
+                  <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.1em] text-guild-teal">
+                    <BriefcaseBusiness className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{item.period}</span>
+                  </p>
+                  <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-guild-ink">
+                    {item.organization}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-guild-slate">
+                    {item.role}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-guild-muted">
+                    {item.location}
+                  </p>
+                </div>
+                <ul className="space-y-2 text-sm leading-6 text-guild-slate md:pt-1">
+                  {item.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-guild-teal"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Technical teaching areas & lab distinction */}
+      <section
+        id="expertise"
+        className="scroll-mt-20 section border-t border-guild-rule bg-guild-sand/55"
+      >
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="section-label">Technical Teaching Areas</p>
+              <h2 className="heading-lg mt-3">
+                Lab-focused instruction across core domains.
+              </h2>
+              <p className="mt-5 flex items-start gap-2.5 rounded-lg border border-guild-rule bg-guild-vellum p-4 text-sm leading-6 text-guild-slate">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-guild-teal"
+                  aria-hidden="true"
+                />
+                <span>{siteConfig.founder.experienceDistinction}</span>
+              </p>
+            </div>
+
+            <dl className="divide-y divide-guild-rule rounded-xl border border-guild-rule bg-guild-vellum px-6 shadow-editorial">
+              {siteConfig.founder.technicalExpertise.map((group) => (
+                <div key={group.category} className="py-5">
+                  <dt className="font-display text-base font-semibold text-guild-ink">
+                    {group.category}
+                  </dt>
+                  <dd className="mt-1.5 text-sm leading-6 text-guild-slate">
+                    {group.items}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Education & certifications (text only, no third-party logos) */}
+      <section
+        id="education-certifications"
+        className="scroll-mt-20 section border-t border-guild-rule bg-guild-ivory"
+      >
+        <div className="shell grid gap-8 lg:grid-cols-2">
+          <div className="rounded-xl border border-guild-rule bg-guild-vellum p-6 shadow-editorial md:p-7">
+            <h2 className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-guild-teal">
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Education</span>
+            </h2>
+            <ul className="mt-5 divide-y divide-guild-rule">
+              {siteConfig.founder.education.map((edu) => (
+                <li key={edu.degree} className="py-4 first:pt-0 last:pb-0">
+                  <h3 className="font-display text-base font-semibold text-guild-ink">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-1 text-sm text-guild-slate">
+                    {edu.institution}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-guild-muted">
+                    {edu.period}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-guild-rule bg-guild-vellum p-6 shadow-editorial md:p-7">
+            <h2 className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-guild-teal">
+              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Certifications</span>
+            </h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {siteConfig.founder.certifications.map((cert) => (
+                <li
+                  key={`${cert.issuer}-${cert.name}`}
+                  className="rounded-lg border border-guild-rule bg-guild-ivory px-4 py-3"
+                >
+                  <p className="text-sm font-semibold leading-5 text-guild-ink">
+                    {cert.name}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-guild-slate">
+                    {cert.issuer}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* What we teach */}
       <section className="section border-t border-guild-rule bg-guild-ivory">

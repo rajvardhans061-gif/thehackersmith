@@ -36,13 +36,168 @@ export const siteConfig = {
   founder: {
     name: "Rajvardhan Singh",
     role: "Founder & Lead Instructor",
+    title:
+      "Cybersecurity Trainer & Consultant | SOC, VAPT & Ethical Hacking | Cisco Networking Academy",
+    location: "Bhopal, India",
+    linkedin:
+      "https://www.linkedin.com/in/rajvardhan-singh-cyber-security-analyst",
     photo: null as string | null,
-    bio: "Rajvardhan Singh founded The Hacker Smith as a cybersecurity and technology educator teaching cohorts across the United States, United Kingdom, and India. His approach cuts out passive slide marathons: learn through real tooling, build documented lab reports, and prepare honestly for technical interviews.",
+    bio: "Rajvardhan Singh founded The Hacker Smith with over 3 years of experience delivering SOC, VAPT, ethical hacking, and network security training across India and internationally. He teaches Cisco CyberOps Associate and Cisco Junior Cybersecurity Analyst programs through NIIT Foundation and Cisco Networking Academy, and conducts recurring small-group cohorts for US-based IT and cybersecurity professionals—turning complex concepts into practical, scenario-based labs.",
     philosophy: [
       "Hands-on lab evidence outweighs passive video hours.",
-      "A 24-week structured roadmap removes self-study guesswork.",
+      "A structured roadmap removes self-study guesswork.",
       "Reproducible project reports carry real weight in hiring conversations.",
     ],
+    selectedHighlights: [
+      {
+        value: "30,000+",
+        label: "Learners trained in India across institutional and training programs",
+      },
+      {
+        value: "400+",
+        label: "International students and professionals across the US, UK, Canada, and Nigeria",
+      },
+      {
+        value: "100+",
+        label: "Cybersecurity awareness workshops and training sessions delivered",
+      },
+    ],
+    experienceDistinction:
+      "All roles, tools, and technical areas listed reflect hands-on teaching, curriculum design, and authorized lab instruction. Listing a tool indicates instructional and lab familiarity—not implied enterprise production deployment.",
+    experience: [
+      {
+        organization: "Support Me Techs LLC",
+        role: "Cybersecurity Trainer (Contract)",
+        period: "May 2026 – Present",
+        location: "Remote · US-focused cohorts",
+        points: [
+          "Conduct recurring small-group cohorts, typically 3–5 working professionals per batch.",
+          "Deliver an 8-week syllabus with 40 sessions, 8 hands-on labs, and 1 project.",
+          "Teach ethical hacking, VAPT (Nmap, Nessus, Burp Suite, OWASP Top 10, web app security), IAM, Active Directory, authentication, access control, SOC fundamentals, SIEM, log analysis, threat detection, and incident response.",
+          "Provide technical mentoring, mock interviews, and career guidance.",
+        ],
+      },
+      {
+        organization: "V-Edu",
+        role: "Cyber Security Trainer",
+        period: "July 2025 – October 2026",
+        location: "Remote",
+        points: [
+          "Delivered cybersecurity training focused on ethical hacking, vulnerability assessment, and network security.",
+          "Designed structured learning modules and conducted practical labs and demonstrations.",
+        ],
+      },
+      {
+        organization: "Hoping Minds",
+        role: "Cyber Security Trainer",
+        period: "April 2025 – June 2025",
+        location: "Online",
+        points: [
+          "Delivered a 100-hour intensive penetration testing training program.",
+          "Covered vulnerability scanning, exploitation, reporting, and practical attack and defense exercises.",
+        ],
+      },
+      {
+        organization: "Learning Saint",
+        role: "Cyber Security Trainer",
+        period: "December 2024 – Present",
+        location: "Remote",
+        points: [
+          "Deliver structured cybersecurity learning paths for international working professionals.",
+          "Cover cybersecurity fundamentals, penetration testing, and threat detection.",
+          "Conduct practical labs and simulations.",
+        ],
+      },
+      {
+        organization: "NIIT Foundation — Cisco Networking Academy",
+        role: "Cyber Security Trainer",
+        period: "July 2024 – Present",
+        location: "India",
+        points: [
+          "Teach Cisco CyberOps Associate and Cisco Junior Cybersecurity Analyst programs to university and college students across India.",
+          "Cover network security, threat analysis, security monitoring, and incident response.",
+          "Deliver cybersecurity awareness workshops and collaborate with universities and colleges.",
+          "Develop structured learning materials and hands-on demonstrations.",
+        ],
+      },
+      {
+        organization: "Thinkcloudly",
+        role: "Cybersecurity Instructor",
+        period: "April 2024 – Present",
+        location: "Remote",
+        points: [
+          "Deliver cybersecurity training to international learners.",
+          "Teach network security, cryptography, SOC operations, and cybersecurity defense.",
+          "Develop practical labs involving attack simulation and threat analysis.",
+        ],
+      },
+      {
+        organization: "Prakhar Software Solutions Pvt. Ltd.",
+        role: "Cyber Security Trainer",
+        period: "November 2023 – July 2024",
+        location: "Government project supported by MeitY",
+        points: [
+          "Delivered cybersecurity training under a Government project supported by the Ministry of Electronics and Information Technology (MeitY).",
+          "Conducted cybersecurity awareness programs and supported cybersecurity risk-mitigation initiatives.",
+        ],
+      },
+    ],
+    technicalExpertise: [
+      {
+        category: "SOC & Incident Response",
+        items:
+          "SOC operations, SIEM concepts, log analysis, security monitoring, threat detection, incident response, digital forensics, and OSINT.",
+      },
+      {
+        category: "Vulnerability Assessment & Security Testing",
+        items:
+          "VAPT, ethical hacking, vulnerability scanning, penetration testing, network reconnaissance, web application security, and OWASP Top 10.",
+      },
+      {
+        category: "Network & Identity Security",
+        items:
+          "TCP/IP, DNS, HTTP/HTTPS, IAM, Active Directory, Kerberos, NTLM, MFA, SSO, OAuth 2.0, OIDC, cloud IAM concepts, access control, and cryptography.",
+      },
+      {
+        category: "Instructional Lab Tooling",
+        items:
+          "Nmap, Nessus, Wireshark, Burp Suite, Metasploit, SQLmap, Hydra, Nikto, Gobuster, John the Ripper, and Hashcat.",
+      },
+      {
+        category: "Training & Mentoring",
+        items:
+          "Security awareness, curriculum development, hands-on lab development, technical mentoring, mock interviews, and interview preparation.",
+      },
+    ],
+    education: [
+      {
+        degree: "Bachelor of Computer Applications (BCA)",
+        institution: "Vikram University, Ujjain",
+        period: "August 2020 – June 2023",
+      },
+      {
+        degree: "Master's Diploma in Cyber Security and Ethical Hacking",
+        institution: "Cybrom Technology Pvt. Ltd.",
+        period: "January 2022 – July 2022",
+      },
+    ],
+    certifications: [
+      { name: "CyberOps Associate", issuer: "Cisco" },
+      { name: "Ethical Hacker", issuer: "Cisco" },
+      { name: "Ethical Hacking Essentials", issuer: "EC-Council" },
+      { name: "IBM Cyber Security Analyst", issuer: "Coursera" },
+      { name: "Junior Cyber Security Analyst", issuer: "Cisco" },
+      { name: "Linux Essentials", issuer: "Cisco" },
+      { name: "Cybersecurity Essentials", issuer: "Cisco" },
+    ],
+    programCredibility: {
+      "soc-analyst":
+        "Over 3 years of cybersecurity training experience including Cisco CyberOps Associate and Cisco Junior Cybersecurity Analyst instruction, SIEM concepts, log analysis, threat detection, and incident response labs for learners in India and the US.",
+      "ethical-hacking":
+        "Over 3 years of cybersecurity training experience including a 100-hour intensive penetration testing program and US small-group cohorts covering Nmap, Nessus, Burp Suite, OWASP Top 10, vulnerability assessment, and authorized lab reporting.",
+      "data-science-ai":
+        "Led by The Hacker Smith's founder using a structured, live online cohort format focused on guided hands-on practice, clear milestone reviews, capstone presentations, and practical interview preparation.",
+    },
   },
   disclaimers: {
     outcomeNotice:
